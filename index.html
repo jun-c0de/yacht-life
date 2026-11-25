@@ -1047,7 +1047,94 @@ body { background: var(--wood-grain), linear-gradient(180deg, #5a3820, #40280f);
   .o-grid:has(> #chat) .o-table { grid-row: 1 / span 2; }
   .o-grid:has(> #chat) .l-panel { position: static; }
 }
-@media (min-width: 1100px) { .boxes { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; } #view-home { max-width: 1240px; } .box h2 { font-size: 1.45rem; } .box p { font-size: .84rem; } }
+/* ---------- 탄창 승부 ---------- */
+.box-chamber .box-art { background: #20262b; }
+.box-chamber .box-body { background: #161a1d; }
+.art-shells { position: relative; width: 150px; height: 120px; display: flex; align-items: center; justify-content: center; gap: 12px; }
+.art-shells i { display: block; width: 26px; height: 74px; border-radius: 6px 6px 3px 3px; box-shadow: 0 0 0 2px #111, 2px 4px 0 #111; position: relative; }
+.art-shells i::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 18px; background: #c8a24a; border-radius: 0 0 3px 3px; box-shadow: 0 -2px 0 #111; }
+.art-shells i.live { background: #d93a3a; transform: rotate(-10deg); }
+.art-shells i.blank { background: #2f6fd1; transform: translateY(8px); }
+.art-shells i:nth-child(3) { transform: rotate(12deg); }
+.ch-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 14px; align-items: start; }
+.ch-table { position: relative; min-width: 0; padding: 16px; display: flex; flex-direction: column; gap: 14px; color: #eef1ee; border-radius: 28px; background: var(--fine-noise), radial-gradient(90% 80% at 50% 40%, #33423a, #121a16); box-shadow: 0 0 0 10px #3b3f45, 0 0 0 13px #1c1e22, 0 18px 28px #000b, inset 0 6px 22px #000a; margin: 13px; }
+.ch-table.shake { animation: ch-shake .34s linear; }
+@keyframes ch-shake { 0%, 100% { transform: none; } 15% { transform: translate(-7px, 3px); } 35% { transform: translate(6px, -4px); } 55% { transform: translate(-4px, 2px); } 75% { transform: translate(3px, -1px); } }
+.ch-opps { display: flex; justify-content: space-evenly; flex-wrap: wrap; gap: 10px; }
+.ch-opp, .ch-me { display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 10px; border-radius: 16px; background: #0003; min-width: 0; transition: background .2s, box-shadow .2s; }
+.ch-opp { flex: 1 1 210px; max-width: 300px; }
+.ch-me { background: #0002; }
+.ch-opp.now, .ch-me.now { background: #ffd64a22; box-shadow: 0 0 0 2px #ffd64a; }
+.ch-opp.gone { opacity: .5; }
+.ch-opp.pick { cursor: pointer; box-shadow: 0 0 0 3px var(--signal), 0 0 16px #ffe07a; }
+.ch-head, #ch-myname { display: flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 6px; font-size: .86rem; }
+.ch-head b, #ch-myname b { font-family: var(--font-ui); font-weight: 400; font-size: 1rem; }
+.ch-head em, #ch-myname em { font-style: normal; padding: 0 6px; border-radius: 6px; background: var(--signal); color: var(--signal-ink); font-weight: 700; font-size: .74rem; }
+.ch-head em.down, #ch-myname em.down { background: #8a8a8a; color: #111; }
+.ch-pts { color: #cfe0d6; font-size: .8rem; }
+.ch-bolts { display: flex; gap: 3px; justify-content: center; flex-wrap: wrap; min-height: 26px; }
+.ch-bolt { font-style: normal; font-size: 1.3rem; line-height: 1; color: #3b4a43; filter: grayscale(1); opacity: .6; }
+.ch-bolt.on { color: #ffd23f; filter: none; opacity: 1; text-shadow: 0 0 8px #ffc61a; }
+.ch-bolt.broken { outline: 1px dashed #ff6a6a88; border-radius: 4px; }
+.ch-bolt.broken.on { filter: sepia(1) hue-rotate(-40deg) saturate(3); }
+.ch-items { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; width: 100%; }
+.ch-slot { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-height: 52px; padding: 3px 2px; border: 1px solid #ffffff22; border-radius: 8px; background: #0005; color: #eef1ee; font-family: inherit; cursor: default; }
+.ch-slot.empty { border-style: dashed; background: transparent; }
+.ch-ie { font-size: 1.35rem; line-height: 1; }
+.ch-in { font-size: .62rem; line-height: 1.1; text-align: center; color: #cfd8d2; }
+.ch-slot.can { cursor: pointer; border-color: var(--signal); background: #ffd64a22; }
+.ch-slot.can:hover { transform: translateY(-3px); }
+.ch-slot.sel { background: #ffd64a66; box-shadow: 0 0 0 2px #fff; }
+.ch-slot:disabled:not(.empty) { opacity: .95; }
+.ch-aim { padding: 7px 10px; border: 2px solid #5a0b0d; border-radius: 10px; background: linear-gradient(180deg, #ff6a6d, #c91f24); color: #fff; font-family: var(--font-ui); font-size: .95rem; cursor: pointer; }
+.ch-aim:disabled { background: #00000040; border-color: #ffffff22; color: #ffffff88; cursor: default; }
+.ch-center { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 6px 0 2px; }
+.ch-gunwrap { position: relative; width: min(320px, 90%); }
+#ch-gun { width: 100%; display: block; filter: drop-shadow(0 6px 4px #000a); }
+#ch-gun .b-end { transition: opacity .2s; }
+#ch-gun.saw .b-end { opacity: .08; }
+#ch-gun.saw .barrel { stroke: #ffd23f; stroke-width: 2; }
+#ch-saw { position: absolute; right: 4px; top: -8px; padding: 2px 8px; border-radius: 8px; background: var(--red); color: #fff; font-family: var(--font-display); font-size: .95rem; animation: attack-pulse .6s ease-in-out infinite alternate; }
+.ch-shells { display: flex; gap: 5px; justify-content: center; flex-wrap: wrap; min-height: 34px; align-items: center; }
+.ch-chip { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 34px; border-radius: 6px 6px 3px 3px; font-size: .72rem; font-weight: 700; color: #fff; box-shadow: inset 0 -9px 0 #c8a24a55, 0 0 0 2px #0008; }
+.ch-chip.live { background: #d93a3a; }
+.ch-chip.blank { background: #2f6fd1; }
+.ch-chip.unk { background: #54605a; color: #cfd8d2; }
+.ch-chip.next { box-shadow: inset 0 -9px 0 #c8a24a55, 0 0 0 2px #fff; }
+.ch-empty { color: #aab8b0; font-size: .85rem; }
+#ch-count { margin: 0; font-size: .82rem; color: #cfe0d6; text-align: center; }
+#ch-dir { font-size: .78rem; color: #cfe0d6; }
+#ch-show { position: absolute; inset: -6px 0 -6px 0; z-index: 4; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; border-radius: 18px; background: #000c; text-align: center; padding: 10px; }
+#ch-show p { margin: 0; font-family: var(--font-ui); font-size: 1.05rem; }
+.ch-showchips { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.ch-showchips .ch-chip { width: 32px; height: 46px; font-size: .9rem; animation: ch-pop .35s both; }
+.ch-showchips .ch-chip:nth-child(2) { animation-delay: .08s; } .ch-showchips .ch-chip:nth-child(3) { animation-delay: .16s; } .ch-showchips .ch-chip:nth-child(4) { animation-delay: .24s; } .ch-showchips .ch-chip:nth-child(5) { animation-delay: .32s; } .ch-showchips .ch-chip:nth-child(6) { animation-delay: .4s; } .ch-showchips .ch-chip:nth-child(7) { animation-delay: .48s; } .ch-showchips .ch-chip:nth-child(8) { animation-delay: .56s; }
+@keyframes ch-pop { from { transform: translateY(-30px) scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
+.ch-me .roll { flex: none; align-self: center; min-width: min(280px, 100%); padding-inline: 16px; }
+.ch-table .roll:disabled { background: #00000040; }
+#ch-cont { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+#ch-cont button { padding: 10px 16px; border-radius: 12px; border: 3px solid #5a0b0d; background: linear-gradient(180deg, #ffe07a, #f2a900); color: #2b1b00; font-family: var(--font-ui); font-size: 1rem; cursor: pointer; }
+#ch-cont button[data-yes="0"] { background: #e9ecea; border-color: #555; color: #222; }
+.ch-panel { position: sticky; top: 10px; }
+.ch-final { display: flex; flex-direction: column; gap: 4px; padding: 6px 0; }
+.ch-final b { font-family: var(--font-display); font-size: 1.5rem; }
+.ch-final.lose b { color: var(--red); }
+.ch-grid:has(> #chat) { grid-template-rows: auto 1fr; }
+@media (min-width: 861px) {
+  .ch-grid > #chat { grid-column: 2; }
+  .ch-grid:has(> #chat) .ch-table { grid-row: 1 / span 2; }
+  .ch-grid:has(> #chat) .l-panel { position: static; }
+}
+@media (max-width: 860px) {
+  .ch-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .ch-panel { position: static; }
+  .ch-table { padding: 10px 8px; margin: 8px; border-radius: 22px; box-shadow: 0 0 0 6px #3b3f45, 0 0 0 8px #1c1e22, 0 10px 18px #000b, inset 0 4px 14px #000a; }
+  .ch-opp { flex-basis: 100%; max-width: none; }
+  .ch-slot { min-height: 46px; }
+  .ch-in { font-size: .56rem; }
+}
+@media (prefers-reduced-motion: reduce) { #ch-saw, .ch-table.shake, .ch-showchips .ch-chip { animation: none; } }
+@media (min-width: 1100px) { .boxes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; } #view-home { max-width: 1240px; } .box h2 { font-size: 1.45rem; } .box p { font-size: .84rem; } }
 @media (min-width: 861px) and (max-width: 1099px) { .boxes { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 860px) {
   .o-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
@@ -1127,6 +1214,14 @@ body { background: var(--wood-grain), linear-gradient(180deg, #5a3820, #40280f);
         <span class="box-play" id="play-onecard">플레이</span>
       </div>
     </a>
+    <a class="box box-chamber" href="#chamber" data-view="chamber" style="--tilt:-.7deg">
+      <div class="box-art" aria-hidden="true"><div class="art-shells"><i class="live"></i><i class="blank"></i><i class="live"></i></div></div>
+      <div class="box-body">
+        <h2>탄창 승부</h2>
+        <p>실탄과 공포탄이 섞인 총, 나를 쏠까 상대를 쏠까. 아이템으로 판을 뒤집어요. 1:1부터 4명.</p>
+        <span class="box-play" id="play-chamber">플레이</span>
+      </div>
+    </a>
     <a class="box box-online" href="#online" data-view="online" style="--tilt:.7deg">
       <div class="box-art" aria-hidden="true"><div class="art-vs"><span class="art-p">나</span><span>VS</span><span class="art-p">친구</span></div></div>
       <div class="box-body">
@@ -1175,6 +1270,7 @@ body { background: var(--wood-grain), linear-gradient(180deg, #5a3820, #40280f);
       <button type="button" data-game="life">인생게임<small>2~4명</small></button>
       <button type="button" data-game="marble">부루마불<small>2~4명</small></button>
       <button type="button" data-game="onecard">원카드<small>2~4명</small></button>
+      <button type="button" data-game="chamber">탄창 승부<small>2~4명</small></button>
     </div>
     <p class="n-gamenote" id="n-gamenote" hidden></p>
     <div class="n-codebox"><span>방 코드</span><strong id="n-code"></strong></div>
@@ -1295,6 +1391,79 @@ body { background: var(--wood-grain), linear-gradient(180deg, #5a3820, #40280f);
     <div class="dlg-row">
       <button class="btn" id="o-setup-no" type="button">취소</button>
       <button class="btn danger" id="o-setup-yes" type="submit">시작</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="wrap" id="view-chamber" hidden>
+  <h1 class="sr">탄창 승부</h1>
+  <header class="view-head">
+    <div class="controls">
+      <button class="btn" id="ch-sound" type="button"></button>
+      <button class="btn solo-only" id="ch-new" type="button">새 게임</button>
+    </div>
+  </header>
+  <main class="ch-grid">
+    <section class="ch-table" id="ch-table" aria-label="승부 테이블">
+      <div class="ch-opps" id="ch-opps"></div>
+      <div class="ch-center">
+        <div class="ch-gunwrap">
+          <svg id="ch-gun" viewBox="0 0 360 100" role="img" aria-label="총">
+            <rect class="barrel" x="22" y="34" width="238" height="13" rx="6" fill="#8a9099" stroke="#111" stroke-width="2"/>
+            <rect class="b-end" x="22" y="34" width="110" height="13" rx="6" fill="#aab1ba" stroke="#111" stroke-width="2"/>
+            <rect x="40" y="52" width="190" height="10" rx="5" fill="#6b7078" stroke="#111" stroke-width="2"/>
+            <rect x="150" y="48" width="64" height="20" rx="5" fill="#5a3a22" stroke="#111" stroke-width="2"/>
+            <path d="M250 28H292V66H250Z" fill="#6b7078" stroke="#111" stroke-width="2"/>
+            <path d="M292 32L346 40L340 82Q300 84 284 70Z" fill="#7a4a2a" stroke="#111" stroke-width="2"/>
+            <path d="M268 66Q276 84 288 66" fill="none" stroke="#111" stroke-width="3"/>
+          </svg>
+          <span id="ch-saw" hidden>개조!</span>
+        </div>
+        <div class="ch-shells" id="ch-shells" aria-label="장전된 탄"></div>
+        <p id="ch-count"></p>
+        <span id="ch-dir"></span>
+        <div id="ch-show" hidden></div>
+      </div>
+      <div class="ch-me" id="ch-me">
+        <div id="ch-myname"></div>
+        <div class="ch-bolts" id="ch-mybolts"></div>
+        <div class="ch-items" id="ch-myitems"></div>
+        <button class="roll" id="ch-self" type="button" disabled>나에게 쏘기</button>
+        <div id="ch-cont" hidden><button type="button" data-yes="1">더블로 계속</button><button type="button" data-yes="0">상금 받고 끝내기</button></div>
+        <button class="roll" id="ch-again" type="button" hidden>한 판 더</button>
+      </div>
+    </section>
+    <section class="l-panel ch-panel" id="ch-panel" aria-label="게임 상황">
+      <div class="l-top"><span class="l-who" id="ch-who"></span><span class="l-age" id="ch-age"></span></div>
+      <p class="l-msg" id="ch-msg" role="status" aria-live="polite"></p>
+      <p class="l-line" id="ch-info" style="margin:0"></p>
+      <div class="l-event" id="ch-event"></div>
+    </section>
+  </main>
+  <ul class="l-log" id="ch-log" aria-label="최근 기록"></ul>
+  <section class="rules" aria-label="탄창 승부 규칙">
+    <p><strong>진행.</strong> 실탄(빨강)과 공포탄(파랑)이 섞인 총 한 자루를 차례로 씁니다. 내 차례에 상대를 쏘거나 나를 쏩니다. 실탄은 목숨 1을 깎고, 공포탄은 아무 일도 없습니다. 나를 쏴서 공포탄이 나오면 한 번 더 쏠 수 있습니다. 목숨이 0이 되면 쓰러집니다.</p>
+    <p><strong>라운드.</strong> 총 3라운드입니다. 목숨은 2, 4, 6이고 2라운드부터 장전할 때마다 아이템을 받습니다(2개, 4개). 아이템은 최대 8개까지 갖고, 한 차례에 몇 개든 쓸 수 있습니다. 마지막 라운드는 몇 발씩인지 알려 주지 않고, 목숨 2칸 이하가 되면 회복이 안 되며 한 발에 쓰러집니다. 딜러와 1:1에서는 1·2라운드에 지면 같은 라운드를 다시 하고, 마지막에 지면 끝입니다. 장전할 때마다 내가 먼저 쏩니다.</p>
+    <p><strong>아이템.</strong> 돋보기(다음 탄 확인), 탄산음료(다음 탄 빼기), 구급상자(+1), 개조 총열(피해 2), 수갑(상대 한 차례 쉼). 더블 아니면 꽝과 여럿이 할 때는 무전기, 뒤집개, 소매치기 주사, 상한 약, 방해 장치, 방향 전환기도 나옵니다.</p>
+    <p><strong>모드.</strong> 딜러 1:1은 점수 7만에서 시작해 구급상자, 탄산음료, 맞은 횟수만큼 깎입니다. 더블 아니면 꽝은 이긴 뒤 두 배를 노리고 계속하되 지면 모두 잃습니다. 여럿이 할 때는 라운드마다 마지막 한 명이 남을 때까지 겨루고, 이긴 사람이 그 라운드 번호만큼 점수를 얻습니다.</p>
+  </section>
+</div>
+
+<dialog id="ch-setup">
+  <form class="l-form" id="ch-form" method="dialog">
+    <h2>새 탄창 승부</h2>
+    <p style="margin:0;font-size:.85rem">방식을 고르세요. 친구와 하려면 온라인 대전에서 방을 만드세요.</p>
+    <div class="seg" role="radiogroup" aria-label="방식">
+      <input type="radio" name="ch-kind" id="ch-k1" value="dealer" checked><label for="ch-k1">딜러 1:1</label>
+      <input type="radio" name="ch-kind" id="ch-k2" value="dn"><label for="ch-k2">더블 아니면 꽝</label>
+      <input type="radio" name="ch-kind" id="ch-k3" value="c1"><label for="ch-k3">컴퓨터 1명</label>
+      <input type="radio" name="ch-kind" id="ch-k4" value="c2"><label for="ch-k4">컴퓨터 2명</label>
+      <input type="radio" name="ch-kind" id="ch-k5" value="c3"><label for="ch-k5">컴퓨터 3명</label>
+    </div>
+    <p id="ch-setup-warn" style="margin:0;font-size:.82rem;color:var(--muted)">시작하면 진행 중인 게임은 사라집니다.</p>
+    <div class="dlg-row">
+      <button class="btn" id="ch-setup-no" type="button">취소</button>
+      <button class="btn danger" id="ch-setup-yes" type="submit">시작</button>
     </div>
   </form>
 </dialog>
@@ -1459,10 +1628,10 @@ let view = 'yacht';
 const Net = { active:false, role:null, game:null, seat:0, code:null, peer:null, started:false, seats:[], conns:new Map(), hostConn:null, leaving:false, last:null, lastText:null, retries:0, name:'' };
 const ROOM_PREFIX = 'yacht-life-room-v1-';
 const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-const CAPACITY = { yacht:4, life:4, marble:4, onecard:4 };
+const CAPACITY = { yacht:4, life:4, marble:4, onecard:4, chamber:4 };
 const ROOM_MAX = 4;
-const GAME_NAME = { yacht:'야추 다이스', life:'인생게임', marble:'부루마불', onecard:'원카드' };
-const roomGame = () => ({ life:Life, marble:Marble, onecard:OneCard })[Net.game];
+const GAME_NAME = { yacht:'야추 다이스', life:'인생게임', marble:'부루마불', onecard:'원카드', chamber:'탄창 승부' };
+const roomGame = () => ({ life:Life, marble:Marble, onecard:OneCard, chamber:Chamber })[Net.game];
 function netToken() {
   try {
     let t = sessionStorage.getItem('net-token');
@@ -1479,7 +1648,7 @@ function newPeer(id) {
 function netEnter(role, game, code) {
   Net.active = true; Net.role = role; Net.game = game; Net.code = code;
   document.body.classList.add('in-room');
-  Life.enterRoom(); Marble.enterRoom(); OneCard.enterRoom(); yachtEnterRoom();
+  Life.enterRoom(); Marble.enterRoom(); OneCard.enterRoom(); Chamber.enterRoom(); yachtEnterRoom();
   requestWake();
 }
 let wakeLock = null;
@@ -1510,7 +1679,7 @@ class RelayConn {
   fire(name, arg) { (this.handlers[name] || []).forEach(fn => fn(arg)); }
   publish(m, qos) { if (this.open) this.client.publish(this.topic, JSON.stringify(this.from ? { from:this.from, m } : { m }), { qos }); }
   send(m) {
-    if (m && (m.t === 'life' || m.t === 'yacht' || m.t === 'marble' || m.t === 'onecard')) {
+    if (m && (m.t === 'life' || m.t === 'yacht' || m.t === 'marble' || m.t === 'onecard' || m.t === 'chamber')) {
       /* Game state is absolute, so only the newest copy in a burst needs to travel. */
       this.pendingState = m;
       if (!this.timer) this.timer = setTimeout(() => { this.timer = null; const st = this.pendingState; this.pendingState = null; if (st) this.publish(st, 0); }, 90);
@@ -1632,7 +1801,7 @@ function chatMount() {
   el.hidden = !show;
   $('chat-fab').hidden = !show || Chat.open;
   if (!show) return;
-  const host = view === 'yacht' ? document.querySelector('#view-yacht .board') : view === 'life' ? document.querySelector('#view-life .l-grid') : view === 'marble' ? document.querySelector('#view-marble .m-grid') : view === 'onecard' ? document.querySelector('#view-onecard .o-grid') : $('view-online');
+  const host = view === 'yacht' ? document.querySelector('#view-yacht .board') : view === 'life' ? document.querySelector('#view-life .l-grid') : view === 'marble' ? document.querySelector('#view-marble .m-grid') : view === 'onecard' ? document.querySelector('#view-onecard .o-grid') : view === 'chamber' ? document.querySelector('#view-chamber .ch-grid') : $('view-online');
   if (host && el.parentElement !== host) { host.appendChild(el); $('chat-list').scrollTop = $('chat-list').scrollHeight; }
 }
 function chatOpen(open) {
@@ -1721,6 +1890,7 @@ function hostHandle(conn, m) {
     hostLobby();
     conn.send({ t:'chathist', list:Chat.list.filter(x => !String(x.id).startsWith('n')).slice(-20) });
     if (Net.started && Net.game === 'onecard') OneCard.push(seatOf(conn), conn);
+    else if (Net.started && Net.game === 'chamber') Chamber.push(seatOf(conn), conn);
     else if (Net.started && Net.last) conn.send(Net.last);
     return;
   }
@@ -1790,7 +1960,7 @@ function netPickGame(game) {
 }
 /* Everyone stays in the room; only the game on the table goes away. */
 function stopRoomGames() {
-  Life.enterRoom(); Marble.enterRoom(); OneCard.enterRoom(); yachtEnterRoom();
+  Life.enterRoom(); Marble.enterRoom(); OneCard.enterRoom(); Chamber.enterRoom(); yachtEnterRoom();
   $('result').hidden = true;
   document.querySelector('.turn-banner')?.remove();
 }
@@ -1941,6 +2111,7 @@ function guestHandle(m) {
   if (m.t === 'life') Life.applyRemote(m.S, m.U);
   if (m.t === 'marble') Marble.applyRemote(m.S, m.U);
   if (m.t === 'onecard') OneCard.applyRemote(m.V, m.U);
+  if (m.t === 'chamber') Chamber.applyRemote(m.V, m.U);
 }
 function guestLost() {
   if (Net.leaving || !Net.active || Net.retries > 0) return;
@@ -2532,7 +2703,8 @@ async function rollDice() {
   const id = runId;
   busy = true;
   zeroArm = null; fresh = null;
-  idx.forEach(i => { state.dice[i] = 1 + Math.floor(Math.random()*6); dieEls[i].classList.add('rolling'); });
+  const rg = window.__rig?.yacht?.(idx, state, cur());
+  idx.forEach((i, k) => { state.dice[i] = rg?.[k] || 1 + Math.floor(Math.random()*6); dieEls[i].classList.add('rolling'); });
   state.rollsLeft--;
   state.rollSeq = (state.rollSeq || 0) + 1; state.rollIdx = idx;
   poseDice(idx);
@@ -3315,7 +3487,7 @@ const Life = (function () {
     } else {
       await wait(450);
     }
-    const n = 1 + Math.floor(Math.random() * 10);
+    const n = window.__rig?.life?.(p, purpose, S) || 1 + Math.floor(Math.random() * 10);
     const quick = !!p.cpu;
     U.wheel = { rot: (Math.ceil(U.wheel.rot / 360) + 3) * 360 - (n - 1) * 36, quick, num: null };
     paint();
@@ -3695,6 +3867,7 @@ const Life = (function () {
     board: BOARD,
     get state() { return S; },
     snapshotLive: () => S,
+    repaint: () => paint(),
   };
 })();
 
@@ -4066,7 +4239,8 @@ const Marble = (function () {
       if (r !== run) throw ABORT;
       pending = null; U.roll = null;
     } else await wait(600);
-    const a = 1 + Math.floor(Math.random() * 6), b = 1 + Math.floor(Math.random() * 6);
+    const rg = window.__rig?.marble?.(p, S);
+    const a = rg?.[0] || 1 + Math.floor(Math.random() * 6), b = rg?.[1] || 1 + Math.floor(Math.random() * 6);
     U.dice = [a, b]; U.diceSeq++;
     paint();
     await wait(800);
@@ -4341,6 +4515,7 @@ const Marble = (function () {
     board: BOARD,
     get state() { return S; },
     snapshotLive: () => S,
+    repaint: () => paint(),
   };
 })();
 
@@ -4766,11 +4941,609 @@ const OneCard = (function () {
   };
 })();
 
+const Chamber = (function () {
+  const q = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+  const rnd = n => Math.floor(Math.random() * n);
+  function shuffled(a) { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  const COLORS = ['#e5383b', '#1f6fd1', '#159a6b', '#8a3fc7'];
+  const ITEMS = {
+    glass: { n:'돋보기', e:'🔍', d:'다음 탄이 실탄인지 공포탄인지 확인합니다.' },
+    soda:  { n:'탄산음료', e:'🥤', d:'다음 탄을 쏘지 않고 빼냅니다. 빼낸 탄의 종류는 모두에게 공개됩니다.' },
+    med:   { n:'구급상자', e:'🩹', d:'목숨을 1 회복합니다. 처음 목숨을 넘지 못하고, 깨진 칸만 남으면 소용없습니다.' },
+    saw:   { n:'개조 총열', e:'🔧', d:'이번 한 발이 실탄이면 피해가 2입니다. 한 발 쏘면 원래대로 돌아옵니다.' },
+    cuff:  { n:'수갑', e:'⛓️', d:'상대가 다음 차례를 건너뜁니다. 풀리기 전에는 다시 쓸 수 없습니다.' },
+    phone: { n:'무전기', e:'📱', d:'남은 탄 중 하나의 순서와 종류를 알려 줍니다. 다음 탄은 알려 주지 않습니다.' },
+    flip:  { n:'뒤집개', e:'🔄', d:'다음 탄의 종류를 반대로 바꿉니다. 실탄은 공포탄으로, 공포탄은 실탄으로.' },
+    shot:  { n:'소매치기 주사', e:'💉', d:'상대의 아이템 하나를 훔쳐 바로 씁니다. 주사는 훔칠 수 없습니다.' },
+    pill:  { n:'상한 약', e:'💊', d:'50% 확률로 목숨 +2, 아니면 목숨 −1.' },
+    jam:   { n:'방해 장치', e:'📡', d:'고른 상대가 다음 차례를 건너뜁니다.' },
+    rev:   { n:'방향 전환기', e:'🔀', d:'차례가 도는 방향을 반대로 바꿉니다.' },
+  };
+  const POOL = {
+    dealer: ['glass', 'soda', 'med', 'saw', 'cuff'],
+    dn: ['glass', 'soda', 'med', 'saw', 'cuff', 'phone', 'flip', 'shot', 'pill'],
+    multi: ['glass', 'soda', 'med', 'saw', 'flip', 'phone', 'shot', 'jam', 'rev'],
+  };
+  const ROUND_HP = [2, 4, 6], ROUND_ITEMS = [0, 2, 4], MAXITEMS = 8, START_POINTS = 70000;
+  const DN_RATIO = { 2:[1, 1], 3:[1, 2], 4:[2, 2], 5:[2, 3], 6:[3, 3], 7:[3, 4], 8:[4, 4] };
+  const KIND_NAME = { dealer:'딜러 1:1', dn:'더블 아니면 꽝', multi:'점수전' };
+
+  /* ----- State: S exists only where the game runs; everyone paints from a per-seat view ----- */
+  const blankU = () => ({ msg:'', event:null, act:null, fx:null, show:null });
+  let S = null, U = blankU(), V = null, run = 0, pending = null, prev = null, fxSeq = 0, sel = null;
+  const ABORT = Symbol('abort');
+  function sleep(ms) {
+    const delay = reduced ? Math.min(ms, 160) : ms;
+    return new Promise(res => setTimeout(function chk() { view === 'chamber' || Net.active ? res() : setTimeout(chk, 200); }, delay));
+  }
+  async function wait(ms) { const r = run; await sleep(ms); if (r !== run) throw ABORT; }
+  function save() { if (Net.active || !S) return; try { localStorage.setItem('chamber-game', JSON.stringify(S)); } catch {} }
+  const seatOf = p => S.players.indexOf(p);
+  const mySeat = () => (Net.active ? Net.seat : 0);
+  const alive = () => S.players.filter(p => !p.out);
+  const crit = p => S.round === 3 && !S.dn && p.max > 2 && p.hp <= 2;
+  function log(t) { S.log.unshift(t); S.log.length = Math.min(S.log.length, 6); }
+  function calcPoints() { return Math.max(0, START_POINTS - S.tally.med * 220 - S.tally.soda * 495 - S.tally.hits * 3000); }
+
+  function newGame(config, kind) {
+    const solo = kind !== 'multi';
+    const players = config.map((c, i) => ({ name:c.name, cpu:c.cpu, color:COLORS[i], hp:0, max:0, items:[], cuff:false, out:false, pts:0, wins:0 }));
+    return { kind, solo, dn:kind === 'dn', players, round:1, rounds:3, chamber:[], know:[], total0:{ L:0, B:0 }, spent:{ L:0, B:0 }, flips:0, hide:false,
+      saw:false, turn:0, dir:1, log:[], over:false, final:null, result:null, loads:0, loop:1, bank:0, tally:{ hits:0, soda:0, med:0 } };
+  }
+  function viewFor(seat) {
+    return {
+      kind:S.kind, solo:S.solo, dn:S.dn, round:S.round, rounds:S.rounds, loop:S.loop,
+      players:S.players.map(p => ({ name:p.name, cpu:p.cpu, color:p.color, hp:p.hp, max:p.max, items:p.items, cuff:p.cuff, out:p.out, pts:p.pts, wins:p.wins })),
+      left:S.chamber.length, know:seat !== null && S.know[seat] ? S.know[seat].slice() : [],
+      counts:S.hide || !S.chamber.length ? null : { L:Math.max(0, S.total0.L - S.spent.L), B:Math.max(0, S.total0.B - S.spent.B), flips:S.flips },
+      hide:S.hide, saw:S.saw, turn:S.turn, dir:S.dir, log:S.log, over:S.over, final:S.final, result:S.result,
+      points:calcPoints(), bank:S.bank, crit:S.round === 3 && !S.dn, tally:S.tally,
+    };
+  }
+
+  /* ----- Rules ----- */
+  function loadPlan() {
+    let total;
+    if (S.dn) total = 2 + rnd(7);
+    else if (S.round === 1) total = S.loads === 0 ? 3 : 2 + rnd(4);
+    else total = 3 + rnd(6);
+    let live;
+    if (S.dn) live = DN_RATIO[total][0];
+    else if (S.round === 1 && S.loads === 0) live = 1;
+    else live = Math.max(1, Math.min(total - 1, Math.round(total * (0.35 + Math.random() * 0.3))));
+    return { live, blank:total - live };
+  }
+  function giveItems(p, n) {
+    const pool = POOL[S.kind];
+    for (let k = 0; k < n; k++) if (p.items.length < MAXITEMS) p.items.push(pool[rnd(pool.length)]);
+  }
+  function fxo(kind, extra) { return Object.assign({ seq:++fxSeq, kind }, extra); }
+  function setMsg(t) { U.msg = t; paint(); }
+  function setEvent(title, text) { U.event = [title, text || '']; log(`${title}${text ? ' · ' + text : ''}`); paint(); }
+  async function reload() {
+    const plan = loadPlan();
+    const chamber = shuffled([...Array(plan.live).fill('L'), ...Array(plan.blank).fill('B')]);
+    S.chamber = chamber; S.know = S.players.map(() => chamber.map(() => null));
+    S.total0 = { L:plan.live, B:plan.blank }; S.spent = { L:0, B:0 }; S.flips = 0;
+    S.hide = !S.dn && S.round === 3;
+    const first = S.loads === 0;
+    S.loads++;
+    const n = S.dn ? (first ? 1 + rnd(5) : 1 + rnd(4)) : ROUND_ITEMS[S.round - 1];
+    if (n) S.players.forEach(p => { if (!p.out) giveItems(p, n); });
+    U.show = { chips:shuffled([...chamber]), label:S.hide ? null : `실탄 ${plan.live} · 공포탄 ${plan.blank}` };
+    U.fx = fxo('load');
+    setMsg(S.hide ? '탄을 장전합니다. 몇 발씩인지는 알려 주지 않습니다. 잘 보세요.' : `탄을 장전합니다. 실탄 ${plan.live}발, 공포탄 ${plan.blank}발입니다.`);
+    log(S.hide ? `장전: 총 ${chamber.length}발 (개수 비공개)` : `장전: 실탄 ${plan.live} · 공포탄 ${plan.blank}`);
+    await wait(S.hide ? 3200 : 2400);
+    U.show = null; paint();
+  }
+  function consume() {
+    const t = S.chamber.shift();
+    S.know.forEach(k => k.shift());
+    S.spent[t]++;
+    return t;
+  }
+  function heal(p, n) {
+    if (crit(p)) return 0;
+    const before = p.hp; p.hp = Math.min(p.max, p.hp + n); return p.hp - before;
+  }
+  function damage(p, n) {
+    p.hp -= n;
+    if (p.hp <= 0) { p.hp = 0; p.out = true; }
+    else if (S.round === 3 && !S.dn && p.hp <= 2) p.hp = 1;
+    if (S.solo && seatOf(p) === 0 && n > 0) S.tally.hits++;
+  }
+  function roundResult() {
+    if (S.solo) { if (S.players[0].out) return 'lose'; if (S.players[1].out) return 'win'; return null; }
+    return alive().length <= 1 ? 'end' : null;
+  }
+  function advance(from) {
+    let i = from;
+    for (let k = 0; k < S.players.length * 3; k++) {
+      i = (i + S.dir + S.players.length) % S.players.length;
+      const p = S.players[i];
+      if (p.out) continue;
+      if (p.cuff) { p.cuff = false; log(`${p.name}: 묶여서 이번 차례를 건너뜁니다.`); U.event = ['차례 건너뜀', `${p.name}이(가) 묶여 있어 쉽니다.`]; continue; }
+      return i;
+    }
+    return from;
+  }
+  const foesOf = p => S.players.filter(x => x !== p && !x.out);
+
+  /* Returns an error text, or null when the move is allowed. */
+  function checkItem(p, m, slot = m.slot, itemKey) {
+    const it = itemKey || p.items[slot];
+    if (!it) return '없는 아이템';
+    if (!S.chamber.length) return '장전된 탄이 없습니다.';
+    const foe = S.solo ? foesOf(p)[0] : null;
+    switch (it) {
+      case 'cuff': { const t = S.solo ? foe : S.players[m.target]; if (!t || t === p || t.out || t.cuff) return '이미 묶여 있습니다.'; return null; }
+      case 'jam': { const t = S.players[m.target]; if (!t || t === p || t.out || t.cuff) return '고를 수 없는 상대입니다.'; return null; }
+      case 'saw': return S.saw ? '이미 개조했습니다.' : null;
+      case 'med': return p.hp >= p.max ? '목숨이 가득합니다.' : null;
+      case 'rev': return alive().length <= 2 ? '둘만 남아서 소용없습니다.' : null;
+      case 'shot': {
+        const v = S.players[m.steal?.seat], st = v && v.items[m.steal.slot];
+        if (!v || v === p || !st || st === 'shot') return '훔칠 수 없습니다.';
+        return checkItem(p, m, -1, st);
+      }
+      default: return null;
+    }
+  }
+  async function applyItem(p, it, m) {
+    const nm = p.name;
+    switch (it) {
+      case 'glass': { S.know[seatOf(p)][0] = S.chamber[0]; U.fx = fxo('item', { seat:seatOf(p), text:'🔍' }); setEvent(`${nm}: 돋보기`, '다음 탄을 확인했습니다.'); break; }
+      case 'soda': {
+        const t = consume(); if (S.solo && seatOf(p) === 0) S.tally.soda++;
+        U.fx = fxo('item', { seat:seatOf(p), text:'🥤' });
+        setEvent(`${nm}: 탄산음료`, `탄을 빼냈습니다. ${t === 'L' ? '실탄' : '공포탄'}이었습니다.`);
+        break;
+      }
+      case 'med': {
+        if (S.solo && seatOf(p) === 0) S.tally.med++;
+        const g = heal(p, 1);
+        U.fx = fxo('item', { seat:seatOf(p), text:g ? '+1' : '효과 없음' });
+        setEvent(`${nm}: 구급상자`, g ? '목숨 1 회복.' : '깨진 칸이라 회복하지 못했습니다.');
+        break;
+      }
+      case 'saw': S.saw = true; U.fx = fxo('item', { seat:seatOf(p), text:'🔧' }); setEvent(`${nm}: 개조 총열`, '이번 한 발은 피해 2입니다.'); break;
+      case 'cuff': { const t = S.solo ? foesOf(p)[0] : S.players[m.target]; t.cuff = true; U.fx = fxo('item', { seat:seatOf(t), text:'⛓️' }); setEvent(`${nm}: 수갑`, `${t.name}이(가) 다음 차례를 쉽니다.`); break; }
+      case 'jam': { const t = S.players[m.target]; t.cuff = true; U.fx = fxo('item', { seat:seatOf(t), text:'📡' }); setEvent(`${nm}: 방해 장치`, `${t.name}이(가) 다음 차례를 쉽니다.`); break; }
+      case 'phone': {
+        const n = S.chamber.length, min = S.solo ? 2 : 3;
+        if (n < min) { U.fx = fxo('item', { seat:seatOf(p), text:'📱' }); setEvent(`${nm}: 무전기`, '알려 줄 만한 탄이 없었습니다.'); break; }
+        const k = 1 + rnd(n - 1);
+        S.know[seatOf(p)][k] = S.chamber[k];
+        U.fx = fxo('item', { seat:seatOf(p), text:'📱' }); setEvent(`${nm}: 무전기`, '남은 탄 하나의 정보를 들었습니다.');
+        break;
+      }
+      case 'flip': {
+        S.chamber[0] = S.chamber[0] === 'L' ? 'B' : 'L'; S.flips++;
+        S.know.forEach(k => { if (k[0]) k[0] = k[0] === 'L' ? 'B' : 'L'; });
+        U.fx = fxo('item', { seat:seatOf(p), text:'🔄' }); setEvent(`${nm}: 뒤집개`, '다음 탄의 종류가 바뀌었습니다.');
+        break;
+      }
+      case 'pill': {
+        const win = Math.random() < .5;
+        U.fx = fxo('item', { seat:seatOf(p), text:win ? '+2' : '−1' });
+        if (win) { const g = heal(p, 2); setEvent(`${nm}: 상한 약`, g ? `운 좋게 목숨 ${g} 회복.` : '효과가 없었습니다.'); }
+        else { damage(p, 1); setEvent(`${nm}: 상한 약`, '탈이 났습니다. 목숨 −1.'); }
+        break;
+      }
+      case 'rev': S.dir = -S.dir; U.fx = fxo('item', { seat:seatOf(p), text:'🔀' }); setEvent(`${nm}: 방향 전환기`, '차례 방향이 바뀝니다.'); break;
+    }
+    await wait(p.cpu ? 700 : 450);
+  }
+  async function useItem(p, m) {
+    const key = p.items[m.slot];
+    p.items.splice(m.slot, 1);
+    if (key === 'shot') {
+      const v = S.players[m.steal.seat], st = v.items.splice(m.steal.slot, 1)[0];
+      U.fx = fxo('item', { seat:seatOf(v), text:'💉' });
+      setEvent(`${p.name}: 소매치기 주사`, `${v.name}의 ${ITEMS[st].n}을(를) 훔쳐 바로 씁니다.`);
+      await wait(700);
+      await applyItem(p, st, m);
+    } else await applyItem(p, key, m);
+  }
+  async function shoot(p, at) {
+    const t = S.players[at], self = t === p, type = S.chamber[0], live = type === 'L', dmg = S.saw ? 2 : 1;
+    U.fx = fxo('shot', { seat:seatOf(p), target:at, live, dmg:live ? dmg : 0 });
+    consume(); S.saw = false;
+    paint();
+    await wait(p.cpu ? 500 : 350);
+    if (live) {
+      damage(t, dmg);
+      setEvent(`${p.name} → ${self ? '자기 자신' : t.name}`, `실탄! ${t.out ? '쓰러졌습니다.' : `목숨 −${dmg}.`}`);
+    } else {
+      setEvent(`${p.name} → ${self ? '자기 자신' : t.name}`, self ? '공포탄. 한 번 더 쏠 수 있습니다.' : '공포탄. 아무 일도 없었습니다.');
+    }
+    await wait(p.cpu ? 800 : 600);
+    return { live, self };
+  }
+
+  /* ----- Computer player ----- */
+  function stealPick(p, kn, pl, left) {
+    const want = [];
+    if (kn == null) want.push('glass');
+    if (p.hp < p.max && !crit(p)) want.push('med');
+    if (!S.saw && (kn === 'L' || pl > .6)) want.push('saw');
+    if (left > 1) want.push(S.solo ? 'cuff' : 'jam');
+    if (kn === 'B') want.push('flip');
+    want.push('phone');
+    const ft = foesOf(p).find(x => !x.cuff), target = ft ? seatOf(ft) : -1;
+    for (const w of want) for (const v of S.players) {
+      if (v === p) continue;
+      const slot = v.items.indexOf(w);
+      if (slot >= 0 && !checkItem(p, { target }, -1, w)) return { seat:seatOf(v), slot };
+    }
+    return null;
+  }
+  function cpuMove(p) {
+    const seat = seatOf(p), foes = foesOf(p), left = S.chamber.length;
+    const kn = S.know[seat][0];
+    const L = Math.max(0, S.total0.L - S.spent.L), B = Math.max(0, S.total0.B - S.spent.B);
+    const pl = kn ? (kn === 'L' ? 1 : 0) : (S.flips ? .5 : L + B ? L / (L + B) : .5);
+    const has = t => p.items.indexOf(t);
+    const use = (t, ex) => ({ a:'item', slot:has(t), ...ex });
+    const weak = foes.slice().sort((a, b) => a.hp - b.hp)[0];
+    const weakSeat = seatOf(weak), freeFoe = foes.filter(x => !x.cuff).sort((a, b) => a.hp - b.hp)[0];
+    const shootFoe = () => ({ a:'shoot', at:weakSeat }), shootSelf = () => ({ a:'shoot', at:seat });
+    if (has('med') >= 0 && p.hp < p.max && !crit(p)) return use('med');
+    if (has('pill') >= 0 && p.hp >= 3 && p.max - p.hp >= 2 && Math.random() < .5) return use('pill');
+    if (has('shot') >= 0 && Math.random() < .85) { const st = stealPick(p, kn, pl, left); if (st) return use('shot', { steal:st, target:freeFoe ? seatOf(freeFoe) : undefined }); }
+    if (kn == null && has('glass') >= 0) return use('glass');
+    if (kn == null && has('phone') >= 0 && left >= (S.solo ? 2 : 3) && Math.random() < .7) return use('phone');
+    const cuffItem = S.solo ? 'cuff' : 'jam';
+    const canCuff = has(cuffItem) >= 0 && freeFoe && left > 1;
+    if (kn === 'L') {
+      if (has('saw') >= 0 && !S.saw && weak.hp > 1) return use('saw');
+      if (canCuff) return use(cuffItem, { target:seatOf(freeFoe) });
+      return shootFoe();
+    }
+    if (kn === 'B') {
+      if (has('flip') >= 0) return use('flip');
+      return shootSelf();
+    }
+    if (has('soda') >= 0 && pl >= .5 && left > 1 && Math.random() < .6) return use('soda');
+    if (has('flip') >= 0 && pl < .34 && left > 1 && Math.random() < .35) return use('flip');
+    if (canCuff && Math.random() < .6) return use(cuffItem, { target:seatOf(freeFoe) });
+    if (has('saw') >= 0 && !S.saw && pl >= .6 && weak.hp > 1 && Math.random() < .7) return use('saw');
+    if (has('rev') >= 0 && alive().length > 2 && Math.random() < .25) return use('rev');
+    if (p.hp <= 1) return pl === 0 ? shootSelf() : shootFoe();
+    if (pl > .5) return shootFoe();
+    if (pl < .5) return shootSelf();
+    return Math.random() < .5 ? shootFoe() : shootSelf();
+  }
+
+  /* ----- Turns and rounds ----- */
+  function startRound() {
+    S.players.forEach(p => { const hp = S.dn ? 2 + rnd(3) : ROUND_HP[S.round - 1]; p.hp = p.max = hp; p.items = []; p.cuff = false; p.out = false; });
+    S.saw = false; S.dir = 1; S.loads = 0; S.chamber = []; S.know = S.players.map(() => []);
+    S.turn = S.solo ? 0 : (S.round - 1) % S.players.length;
+    S.spent = { L:0, B:0 }; S.total0 = { L:0, B:0 }; S.hide = false;
+  }
+  async function humanMove(p) {
+    const seat = seatOf(p), r = run;
+    setMsg(`${p.name}: 쏠 대상을 고르거나 아이템을 쓰세요.`);
+    const m = await new Promise(resolve => { pending = { kind:'turn', seat, resolve }; U.act = { kind:'turn', seat }; paint(); });
+    if (r !== run) throw ABORT;
+    pending = null; U.act = null;
+    return m;
+  }
+  async function takeTurn(p) {
+    for (;;) {
+      if (!S.chamber.length) { await reload(); if (S.solo) return { next:0 }; }
+      let m;
+      if (p.cpu) { setMsg(`${p.name}이(가) 생각 중입니다.`); await wait(900 + Math.random() * 600); m = cpuMove(p); }
+      else m = await humanMove(p);
+      if (m.a === 'item') {
+        await useItem(p, m);
+        if (roundResult()) return {};
+        if (!S.chamber.length) return S.solo ? { next:0 } : {};
+        continue;
+      }
+      const r = await shoot(p, m.at);
+      if (roundResult()) return {};
+      if (r.self && !r.live) { setMsg(`${p.name}: 공포탄! 한 번 더.`); continue; }
+      return {};
+    }
+  }
+  async function playRound() {
+    startRound();
+    setEvent(`라운드 ${S.round}`, `목숨 ${S.players[0].max}${S.round === 3 && !S.dn ? ' (마지막 2칸은 깨져 있어 회복이 안 돼요)' : ''}${ROUND_ITEMS[S.round - 1] || S.dn ? ' · 장전마다 아이템' : ''}`);
+    U.fx = fxo('round', { round:S.round });
+    await wait(1400);
+    for (;;) {
+      if (!S.chamber.length) { await reload(); if (S.solo) S.turn = 0; }
+      const p = S.players[S.turn];
+      const res = await takeTurn(p);
+      if (roundResult()) return;
+      S.turn = res.next != null ? res.next : advance(S.turn);
+      save();
+    }
+  }
+  async function askContinue() {
+    const r = run;
+    setMsg(`루프 ${S.loop} 클리어! 상금 ${S.bank.toLocaleString()}점. 두 배를 노리고 계속할까요?`);
+    const yes = await new Promise(resolve => { pending = { kind:'cont', seat:0, resolve }; U.act = { kind:'cont', seat:0 }; paint(); });
+    if (r !== run) throw ABORT;
+    pending = null; U.act = null;
+    return yes;
+  }
+  async function loop() {
+    const mine = run;
+    try {
+      paint();
+      while (!S.over) {
+        save();
+        await playRound();
+        if (mine !== run) return;
+        const res = roundResult();
+        if (S.solo) {
+          if (res === 'lose') {
+            if (S.round < 3 && !S.dn) { setEvent('쓰러졌습니다', '제세동기로 되살아나 같은 라운드를 다시 합니다.'); U.fx = fxo('down'); await wait(1800); continue; }
+            S.over = true; S.result = 'lose'; if (S.dn) S.bank = 0; U.fx = fxo('down'); finish(); return;
+          }
+          setEvent(`라운드 ${S.round} 승리`, '');
+          await wait(1200);
+          if (S.round < 3) { S.round++; continue; }
+          S.bank = S.loop === 1 ? calcPoints() : S.bank * 2;
+          if (S.dn) {
+            const yes = await askContinue();
+            if (yes) { S.loop++; S.round = 1; S.tally = { hits:0, soda:0, med:0 }; continue; }
+          }
+          S.over = true; S.result = 'win'; finish(); return;
+        } else {
+          const w = alive()[0];
+          if (w) { w.wins++; w.pts += S.round; }
+          setEvent(`라운드 ${S.round} 종료`, w ? `${w.name} 승리! +${S.round}점` : '무승부');
+          await wait(1800);
+          if (S.round < S.rounds) { S.round++; continue; }
+          S.over = true; finish(); return;
+        }
+      }
+    } catch (e) { if (e !== ABORT) throw e; }
+  }
+  function finish() {
+    if (S.solo) {
+      S.final = null;
+      if (S.result === 'win') { try { const b = Math.max(S.bank, +localStorage.getItem('chamber-best') || 0); localStorage.setItem('chamber-best', String(b)); } catch {} }
+    } else {
+      const order = S.players.map((p, i) => i).sort((a, b) => S.players[b].pts - S.players[a].pts || S.players[b].wins - S.players[a].wins);
+      S.final = order.map(i => ({ name:S.players[i].name, pts:S.players[i].pts, wins:S.players[i].wins, top:S.players[i].pts === S.players[order[0]].pts }));
+    }
+    U.act = null; pending = null;
+    save(); paint();
+  }
+  function begin(config, kind) {
+    run++;
+    pending = null; prev = null; sel = null; lastSent.clear();
+    U = blankU();
+    const solo = kind === 'dealer' || kind === 'dn';
+    S = newGame(solo ? [{ name:'나', cpu:false }, { name:'딜러', cpu:true }] : config, solo ? kind : 'multi');
+    loop();
+  }
+  function startOnline(seats) { begin(seats, 'multi'); }
+
+  /* ----- Input ----- */
+  function send(m) { if (Net.role === 'guest') netSendAct(m); else act(Net.active ? Net.seat : 0, m); }
+  function act(seat, m) {
+    if (!S || S.over || !m || !pending || seat !== pending.seat) return;
+    if (pending.kind === 'cont') { if (m.a === 'cont') pending.resolve(!!m.yes); return; }
+    const p = S.players[seat];
+    if (!p || p.out) return;
+    if (m.a === 'shoot') {
+      const t = S.players[m.at];
+      if (t && !t.out && S.chamber.length) pending.resolve({ a:'shoot', at:m.at });
+    } else if (m.a === 'item') {
+      if (Number.isInteger(m.slot) && !checkItem(p, m)) pending.resolve({ a:'item', slot:m.slot, target:m.target, steal:m.steal });
+    }
+  }
+  function seatChange(seat, cpu) {
+    if (!S || !S.players[seat]) return;
+    S.players[seat].cpu = cpu;
+    if (cpu && pending && pending.seat === seat && pending.kind === 'turn') pending.resolve(cpuMove(S.players[seat]));
+    paint();
+  }
+
+  /* ----- Drawing ----- */
+  const boltHTML = (p, critMode) => Array.from({ length:p.max }, (_, k) => { const i = k + 1; return `<i class="ch-bolt${i <= p.hp ? ' on' : ''}${critMode && i <= 2 ? ' broken' : ''}">⚡</i>`; }).join('');
+  function slotsHTML(p, seat, canUse, canSteal) {
+    const out = [];
+    for (let i = 0; i < MAXITEMS; i++) {
+      const k = p.items[i];
+      if (!k) { out.push('<span class="ch-slot empty"></span>'); continue; }
+      const it = ITEMS[k], steal = canSteal && k !== 'shot';
+      const on = canUse || steal;
+      out.push(`<button type="button" class="ch-slot${on ? ' can' : ''}${sel && sel.slot === i && seat === mySeat() ? ' sel' : ''}" data-seat="${seat}" data-slot="${i}"${on ? '' : ' disabled'} title="${esc(it.n + ': ' + it.d)}" aria-label="${esc(it.n)}"><span class="ch-ie">${it.e}</span><span class="ch-in">${esc(it.n)}</span></button>`);
+    }
+    return out.join('');
+  }
+  function paint() {
+    if (S) V = viewFor(mySeat());
+    if (!V) return;
+    const seat = mySeat(), me = V.players[seat] || V.players[0];
+    const myTurn = !V.over && U.act && U.act.seat === seat && U.act.kind === 'turn';
+    const cont = !V.over && U.act && U.act.seat === seat && U.act.kind === 'cont';
+    if (!myTurn && sel) sel = null;
+    q('ch-who').textContent = V.over ? '게임 종료' : `라운드 ${V.round} / ${V.rounds}${V.dn ? ` · 루프 ${V.loop}` : ''}`;
+    q('ch-age').textContent = V.over ? '' : (V.players[V.turn] ? (V.turn === seat ? '내 차례' : `${V.players[V.turn].name} 차례`) : '');
+    q('ch-msg').textContent = sel ? (sel.kind === 'steal' ? '훔칠 상대의 아이템을 누르세요. (취소: 같은 아이템을 다시 누름)' : '대상이 될 상대의 이름 카드를 누르세요.') : U.msg;
+    const ev = q('ch-event');
+    if (V.over) {
+      ev.style.display = 'block';
+      if (V.solo) ev.innerHTML = `<div class="ch-final ${V.result}"><b>${V.result === 'win' ? '승리!' : '쓰러졌습니다'}</b><span>${V.result === 'win' ? `${V.dn ? '상금' : '점수'} ${V.bank.toLocaleString()}점${V.dn ? ` (루프 ${V.loop})` : ''}` : (V.dn ? '더블 아니면 꽝… 상금을 모두 잃었습니다.' : '마지막 라운드에서 졌습니다.')}</span></div>`;
+      else ev.innerHTML = `<table><thead><tr><th>이름</th><th>점수</th><th>라운드 승</th></tr></thead><tbody>${V.final.map((r, i) => `<tr class="${r.top ? 'win' : ''}"><td data-rank="${i + 1}">${esc(r.name)}</td><td>${r.pts}점</td><td>${r.wins}</td></tr>`).join('')}</tbody></table>`;
+      q('ch-msg').textContent = V.solo ? (V.result === 'win' ? '모든 라운드를 이겼습니다!' : '다시 도전해 보세요.') : `${V.final[0].name} 승리!`;
+    } else {
+      ev.style.display = '';
+      ev.innerHTML = !U.event ? '<span style="color:#6b6b60">아직 일어난 일이 없습니다.</span>' : `<span><b>${esc(U.event[0])}</b> ${esc(U.event[1] || '')}</span>`;
+    }
+    q('ch-panel').classList.toggle('l-final', V.over);
+    /* Opponents */
+    const others = [];
+    for (let k = 1; k < V.players.length; k++) others.push((seat + k) % V.players.length);
+    const targeting = myTurn && sel && sel.kind === 'jam';
+    q('ch-opps').innerHTML = others.map(i => {
+      const p = V.players[i], tags = [];
+      if (p.out) tags.push('<em class="down">쓰러짐</em>');
+      if (p.cuff) tags.push('<em>묶임</em>');
+      if (!V.solo) tags.push(`<span class="ch-pts">${p.pts}점</span>`);
+      const canShoot = myTurn && !p.out && !sel && V.left > 0;
+      return `<div class="ch-opp${!V.over && V.turn === i ? ' now' : ''}${p.out ? ' gone' : ''}${targeting && !p.out && !p.cuff ? ' pick' : ''}" data-seat="${i}">
+        <div class="ch-head"><span class="l-chip" style="background:${p.color}"></span><b>${esc(p.name)}</b>${tags.join('')}</div>
+        <div class="ch-bolts" aria-label="목숨 ${p.hp}">${boltHTML(p, V.crit)}</div>
+        <div class="ch-items">${slotsHTML(p, i, false, myTurn && sel && sel.kind === 'steal')}</div>
+        <button type="button" class="ch-aim" data-at="${i}"${canShoot ? '' : ' disabled'}>${esc(p.name)} 쏘기</button></div>`;
+    }).join('');
+    /* Centre: gun, shells, state */
+    q('ch-gun').classList.toggle('saw', !!V.saw);
+    q('ch-saw').hidden = !V.saw;
+    q('ch-dir').textContent = V.players.length > 2 ? (V.dir > 0 ? '시계 방향 ↻' : '반시계 방향 ↺') : '';
+    const chips = Array.from({ length:V.left }, (_, i) => { const k = V.know[i]; return `<span class="ch-chip ${k ? (k === 'L' ? 'live' : 'blank') : 'unk'}${i === 0 ? ' next' : ''}" title="${i === 0 ? '다음 탄' : (i + 1) + '번째 탄'}">${k ? (k === 'L' ? '실' : '공') : '?'}</span>`; }).join('');
+    q('ch-shells').innerHTML = V.left ? chips : '<span class="ch-empty">장전된 탄 없음</span>';
+    q('ch-count').textContent = V.left ? (V.counts ? `남은 탄 · 실탄 ${V.counts.L} / 공포탄 ${V.counts.B}${V.counts.flips ? ' (뒤집개가 쓰여 달라졌을 수 있음)' : ''}` : `남은 탄 ${V.left}발 (종류 비공개)`) : '';
+    const sh = q('ch-show');
+    sh.hidden = !U.show;
+    if (U.show) sh.innerHTML = `<div class="ch-showchips">${U.show.chips.map(c => `<span class="ch-chip ${c === 'L' ? 'live' : 'blank'}">${c === 'L' ? '실' : '공'}</span>`).join('')}</div><p>${U.show.label ? esc(U.show.label) : '개수는 알려 주지 않습니다 (순서도 섞여 있어요)'}</p>`;
+    /* Me */
+    q('ch-me').classList.toggle('now', !V.over && V.turn === seat);
+    q('ch-myname').innerHTML = me ? `<span class="l-chip" style="background:${me.color}"></span><b>${esc(me.name)}${Net.active ? ' (나)' : ''}</b>${me.cuff ? '<em>묶임</em>' : ''}${me.out ? '<em class="down">쓰러짐</em>' : ''}${V.solo ? '' : `<span class="ch-pts">${me.pts}점</span>`}` : '';
+    q('ch-mybolts').innerHTML = me ? boltHTML(me, V.crit) : '';
+    q('ch-myitems').innerHTML = me ? slotsHTML(me, seat, myTurn, false) : '';
+    const self = q('ch-self');
+    self.disabled = !(myTurn && !sel && V.left > 0);
+    self.hidden = !!V.over;
+    const again = q('ch-again');
+    again.hidden = !V.over; again.textContent = Net.role === 'guest' ? '방장을 기다리는 중' : '한 판 더'; again.disabled = Net.role === 'guest';
+    const cb = q('ch-cont');
+    cb.hidden = !cont;
+    q('ch-info').textContent = V.solo && !V.over ? `점수 ${V.points.toLocaleString()}` : '';
+    q('ch-log').innerHTML = V.log.map(t => `<li>${esc(t)}</li>`).join('');
+    if (Net.role === 'host' && S) Net.seats.forEach((s, i) => { if (s.conn && s.conn.open) hostPush(i, s.conn); });
+    fx();
+    endFx();
+  }
+  const lastSent = new Map();
+  function hostPush(i, conn, force) {
+    const text = JSON.stringify({ t:'chamber', V:viewFor(i), U });
+    if (!force && lastSent.get(i) === text) return;
+    lastSent.set(i, text);
+    conn.send(JSON.parse(text));
+  }
+  function fx() {
+    const f = U.fx, last = prev && prev.fx, first = !prev;
+    prev = { fx:f ? f.seq : 0, over:V.over, turn:V.turn };
+    if (first || view !== 'chamber' || !f || f.seq === last) return;
+    const seat = mySeat();
+    const tgt = () => (f.target === seat ? q('ch-me') : [...document.querySelectorAll('.ch-opp')].find(e => +e.dataset.seat === f.target) || q('ch-me'));
+    if (f.kind === 'load') { clack(0, .3); clack(.12, .25); clack(.26, .3); }
+    else if (f.kind === 'shot') {
+      const tb = tgt();
+      if (f.live) {
+        clack(0, .9); FX.tone(70, .4, 'sawtooth', .12, 0, 35); FX.bad();
+        if (!reduced) { q('ch-table').classList.remove('shake'); void q('ch-table').offsetWidth; q('ch-table').classList.add('shake'); }
+        FX.float(tb, `−${f.dmg}`, 'down');
+      } else { clack(0, .22); FX.tone(900, .05, 'square', .03); FX.float(tb, '공포탄', ''); }
+    } else if (f.kind === 'item') { FX.tone(660, .08, 'triangle', .05); FX.tone(880, .1, 'triangle', .05, .08); FX.float(f.seat === seat ? q('ch-me') : (document.querySelector(`.ch-opp[data-seat="${f.seat}"]`) || q('ch-me')), f.text, ''); }
+    else if (f.kind === 'round') FX.banner(`라운드 ${f.round}`, true);
+    else if (f.kind === 'down') FX.lose();
+  }
+  /* Game-over sound and confetti, once per game. */
+  let endShown = false;
+  function endFx() {
+    if (!V) return;
+    if (!V.over) { endShown = false; return; }
+    if (endShown || view !== 'chamber') return;
+    endShown = true;
+    const mine = V.solo ? V.result === 'win' : V.final[0].name === V.players[mySeat()]?.name;
+    if (mine) { FX.confetti(); FX.win(); } else FX.lose();
+  }
+  function applyRemote(v, u) { V = v; U = u; paint(); }
+  function enterRoom() { run++; pending = null; S = null; V = null; prev = null; sel = null; endShown = false; lastSent.clear(); }
+
+  /* ----- Setup and events ----- */
+  function openSetup(finished) { q('ch-setup-warn').hidden = finished || !S || S.over; q('ch-setup').showModal(); }
+  function syncSound() { q('ch-sound').textContent = soundOn ? '소리 켜짐' : '소리 꺼짐'; q('ch-sound').setAttribute('aria-pressed', soundOn); }
+  /* Mirrors the host's checks so the player gets a reason instead of silence. */
+  function itemBlock(key) {
+    const seat = mySeat(), me = V.players[seat], alive = V.players.filter(p => !p.out).length;
+    if (!V.left) return '장전된 탄이 없습니다.';
+    if (key === 'med') return me.hp >= me.max ? '목숨이 가득합니다.' : '';
+    if (key === 'saw') return V.saw ? '이미 개조한 상태입니다.' : '';
+    if (key === 'rev') return alive <= 2 ? '둘만 남아서 소용없습니다.' : '';
+    if (key === 'cuff' || key === 'jam') return V.players.some((p, i) => i !== seat && !p.out && !p.cuff) ? '' : '묶을 수 있는 상대가 없습니다.';
+    return '';
+  }
+  function bindEvents() {
+    q('ch-opps').addEventListener('click', e => {
+      const slot = e.target.closest('.ch-slot'), aim = e.target.closest('.ch-aim'), card = e.target.closest('.ch-opp');
+      if (slot && !slot.disabled && sel && sel.kind === 'steal') {
+        const vs = +slot.dataset.seat, vi = +slot.dataset.slot, key = V.players[vs].items[vi], steal = { seat:vs, slot:vi };
+        const bad = key === 'shot' ? '' : itemBlock(key);
+        if (bad) { U.msg = bad; paint(); return; }
+        if (key === 'jam') { sel = { slot:sel.slot, kind:'jam', steal }; paint(); return; }
+        send({ a:'item', slot:sel.slot, steal }); sel = null; return;
+      }
+      if (aim && !aim.disabled) { send({ a:'shoot', at:+aim.dataset.at }); return; }
+      if (card && sel && sel.kind === 'jam') {
+        const i = +card.dataset.seat;
+        if (V.players[i].out || V.players[i].cuff) { U.msg = '고를 수 없는 상대입니다.'; paint(); return; }
+        send(sel.steal ? { a:'item', slot:sel.slot, steal:sel.steal, target:i } : { a:'item', slot:sel.slot, target:i }); sel = null;
+      }
+    });
+    q('ch-myitems').addEventListener('click', e => {
+      const b = e.target.closest('.ch-slot'); if (!b || b.disabled || !V) return;
+      const slot = +b.dataset.slot, key = V.players[mySeat()].items[slot];
+      if (sel && sel.slot === slot) { sel = null; paint(); return; }
+      if (key === 'shot') {
+        if (!V.players.some((p, i) => i !== mySeat() && p.items.some(k => k !== 'shot'))) { U.msg = '훔칠 수 있는 아이템이 없습니다.'; paint(); return; }
+        sel = { slot, kind:'steal' }; paint(); return;
+      }
+      const why = itemBlock(key);
+      if (why) { U.msg = why; paint(); return; }
+      if (key === 'jam') { sel = { slot, kind:'jam' }; paint(); return; }
+      send({ a:'item', slot });
+    });
+    q('ch-self').addEventListener('click', () => { if (!q('ch-self').disabled) send({ a:'shoot', at:mySeat() }); });
+    q('ch-cont').addEventListener('click', e => { const b = e.target.closest('button'); if (b) send({ a:'cont', yes:b.dataset.yes === '1' }); });
+    q('ch-again').addEventListener('click', () => { if (Net.active) netRestart(); else openSetup(true); });
+    q('ch-new').addEventListener('click', () => openSetup(false));
+    q('ch-sound').addEventListener('click', () => { soundOn = !soundOn; try { localStorage.setItem('yacht-sound', JSON.stringify(soundOn)); } catch {} syncSound(); });
+    q('ch-setup-no').addEventListener('click', () => q('ch-setup').close());
+    q('ch-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const v = document.querySelector('input[name="ch-kind"]:checked').value;
+      q('ch-setup').close();
+      if (v === 'dealer' || v === 'dn') begin(null, v);
+      else begin([{ name:'나', cpu:false }, ...Array.from({ length:+v.slice(1) }, (_, i) => ({ name:`컴퓨터 ${i + 1}`, cpu:true }))], 'multi');
+    });
+  }
+  function boot() {
+    bindEvents(); syncSound();
+    let saved = null;
+    try { saved = JSON.parse(localStorage.getItem('chamber-game')); } catch {}
+    if (saved && saved.players && saved.chamber && !saved.over) { S = saved; S.solo = !!S.solo; prev = null; loop(); }
+    else if (saved && saved.over) { S = saved; paint(); }
+    else begin(null, 'dealer');
+  }
+  return {
+    boot, act, seatChange, applyRemote, enterRoom, startOnline,
+    push(i, conn) { if (S) hostPush(i, conn, true); },
+    onShow() { syncSound(); paint(); },
+    get state() { return S; },
+    snapshotLive: () => S,
+  };
+})();
+
 /* ---------- Game index ---------- */
 function route(forced) {
   const hash = location.hash.replace('#', '');
   const roomHash = hash.startsWith('room=') ? hash.slice(5).toUpperCase().replace(/[^A-Z0-9]/g, '') : '';
-  let next = forced || (['home', 'life', 'yacht', 'marble', 'onecard', 'online'].includes(hash) ? hash : roomHash ? 'online' : 'home');
+  let next = forced || (['home', 'life', 'yacht', 'marble', 'onecard', 'chamber', 'online'].includes(hash) ? hash : roomHash ? 'online' : 'home');
   if (Net.active) next = Net.started ? Net.game : 'online';
   else if (roomHash) $('n-join-code').value = roomHash;
   view = next;
@@ -4779,9 +5552,10 @@ function route(forced) {
   $('view-online').hidden = next !== 'online';
   $('view-marble').hidden = next !== 'marble';
   $('view-onecard').hidden = next !== 'onecard';
+  $('view-chamber').hidden = next !== 'chamber';
   $('view-home').hidden = next !== 'home';
   document.body.classList.toggle('home-mode', next === 'home');
-  $('now-title').textContent = { yacht:'야추 다이스', life:'인생게임', marble:'부루마불', onecard:'원카드', online:'온라인 대전' }[next] || '';
+  $('now-title').textContent = { yacht:'야추 다이스', life:'인생게임', marble:'부루마불', onecard:'원카드', chamber:'탄창 승부', online:'온라인 대전' }[next] || '';
   if (next === 'home') {
     try {
       const y = JSON.parse(localStorage.getItem('yacht-game'));
@@ -4792,10 +5566,12 @@ function route(forced) {
       $('play-marble').textContent = m && !m.over && (m.round > 1 || Object.keys(m.own).length) ? '이어하기' : '플레이';
       const o = JSON.parse(localStorage.getItem('onecard-game'));
       $('play-onecard').textContent = o && !o.over && o.pile.length > 1 ? '이어하기' : '플레이';
+      const c = JSON.parse(localStorage.getItem('chamber-game'));
+      $('play-chamber').textContent = c && !c.over && c.loads > 0 ? '이어하기' : '플레이';
     } catch {}
   }
   chatMount();
-  if (next === 'life') Life.onShow(); else if (next === 'marble') Marble.onShow(); else if (next === 'onecard') OneCard.onShow(); else if (next === 'yacht' && state) render();
+  if (next === 'life') Life.onShow(); else if (next === 'marble') Marble.onShow(); else if (next === 'onecard') OneCard.onShow(); else if (next === 'chamber') Chamber.onShow(); else if (next === 'yacht' && state) render();
 }
 window.addEventListener('hashchange', () => route());
 document.querySelectorAll('.index a, .box').forEach(a => a.addEventListener('click', e => {
@@ -4821,6 +5597,7 @@ function start(data) {
   Life.boot(data && data.life);
   Marble.boot();
   OneCard.boot();
+  Chamber.boot();
   bindOnline();
   bindChat();
   route(); renderRoom();
@@ -4828,8 +5605,10 @@ function start(data) {
   try { session = JSON.parse(sessionStorage.getItem('net-session')); } catch {}
   if (session && location.hash.toUpperCase() === '#ROOM=' + session.code) netJoin(session.code, session.name);
 }
+/* 로컬 관리자 패널(admin.js)은 이 파일 옆에 있을 때만 불러옵니다. 배포본에는 없습니다. */
 window.claude?.hot?.snapshot?.(() => ({ state, life: Life.snapshot() }));
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
 </script>
+<script src="admin.js" onerror="void 0"></script>
 </body>
 </html>
