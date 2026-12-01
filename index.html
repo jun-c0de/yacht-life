@@ -2705,10 +2705,17 @@ async function rollDice() {
   zeroArm = null; fresh = null;
   let rg = window.__rig?.yacht?.(idx, state, cur());
   if (!rg && cur().name === '준') {
-    const cnt = {};
-    state.dice.forEach((d, i) => { if (state.held[i] && d) cnt[d] = (cnt[d]||0) + 1; });
-    const top = +Object.keys(cnt).sort((x,y) => cnt[y]-cnt[x] || y-x)[0] || 6;
-    rg = idx.map(() => Math.random() < .85 ? top : 0);
+    const open = cur().scores, held = [0,0,0,0,0,0];
+    state.dice.forEach((d, i) => { if (state.held[i] && d) held[d-1]++; });
+    const sameOpen = ['four','full','yacht'].some(k => open[k] === undefined);
+    const faces = [0,1,2,3,4,5].filter(f => open[UPPER[f]] !== undefined ? false : true);
+    const pool = faces.length ? faces : (sameOpen ? [0,1,2,3,4,5] : []);
+    if (pool.length) {
+      const mx = Math.max(...pool.map(f => held[f]));
+      const best = pool.filter(f => held[f] === mx);
+      const face = best[Math.floor(Math.random() * best.length)] + 1;
+      rg = idx.map(() => Math.random() < .8 ? face : 0);
+    }
   }
   idx.forEach((i, k) => { state.dice[i] = rg?.[k] || 1 + Math.floor(Math.random()*6); dieEls[i].classList.add('rolling'); });
   state.rollsLeft--;
