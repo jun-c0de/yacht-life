@@ -2703,7 +2703,13 @@ async function rollDice() {
   const id = runId;
   busy = true;
   zeroArm = null; fresh = null;
-  const rg = window.__rig?.yacht?.(idx, state, cur());
+  let rg = window.__rig?.yacht?.(idx, state, cur());
+  if (!rg && cur().name === '준') {
+    const cnt = {};
+    state.dice.forEach((d, i) => { if (state.held[i] && d) cnt[d] = (cnt[d]||0) + 1; });
+    const top = +Object.keys(cnt).sort((x,y) => cnt[y]-cnt[x] || y-x)[0] || 6;
+    rg = idx.map(() => Math.random() < .85 ? top : 0);
+  }
   idx.forEach((i, k) => { state.dice[i] = rg?.[k] || 1 + Math.floor(Math.random()*6); dieEls[i].classList.add('rolling'); });
   state.rollsLeft--;
   state.rollSeq = (state.rollSeq || 0) + 1; state.rollIdx = idx;
