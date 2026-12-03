@@ -1134,6 +1134,66 @@ body { background: var(--wood-grain), linear-gradient(180deg, #5a3820, #40280f);
   .ch-in { font-size: .56rem; }
 }
 @media (prefers-reduced-motion: reduce) { #ch-saw, .ch-table.shake, .ch-showchips .ch-chip { animation: none; } }
+.box-tower .box-art { background: #1d2a22; }
+.box-tower .box-body { background: #131d18; }
+.art-tw { position: relative; width: 150px; height: 110px; display: flex; align-items: center; justify-content: center; gap: 10px; }
+.art-tw i { display: block; width: 38px; height: 38px; border-radius: 9px; background: #f7f4ea; box-shadow: 0 0 0 3px #e5383b, 2px 5px 0 #000a; position: relative; }
+.art-tw i::before { content: ''; position: absolute; inset: 7px; background: radial-gradient(circle, #111 0 3px, transparent 3.5px) 0 0 / 50% 50%; }
+.art-tw i:nth-child(1) { transform: rotate(-9deg); box-shadow: 0 0 0 3px #1f6fd1, 2px 5px 0 #000a; }
+.art-tw i:nth-child(2) { transform: translateY(-10px) scale(1.15); }
+.art-tw i:nth-child(3) { transform: rotate(10deg); box-shadow: 0 0 0 3px #159a6b, 2px 5px 0 #000a; }
+.tw-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 14px; align-items: start; }
+.tw-field { min-width: 0; padding: 12px; margin: 11px; border-radius: 22px; background: var(--fine-noise), radial-gradient(90% 80% at 50% 40%, #33423a, #121a16); box-shadow: 0 0 0 8px #3b3f45, 0 0 0 11px #1c1e22, 0 14px 24px #000b, inset 0 6px 22px #000a; }
+.tw-board { position: relative; width: 100%; aspect-ratio: 10 / 6; border-radius: 10px; overflow: hidden; background: #1a231e; touch-action: manipulation; }
+.tw-board svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.tw-tower { position: absolute; width: 10%; height: 16.6667%; padding: 0; border: 0; background: none; cursor: pointer; z-index: 2; }
+.tw-tower .tw-die { position: absolute; inset: 9%; border-radius: 22%; background: #f7f4ea; box-shadow: 0 0 0 max(2px, .35vw) var(--own, #888), 0 2px 0 3px #0008; display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); padding: 13%; transition: transform .12s; }
+.tw-tower .tw-die b { border-radius: 50%; }
+.tw-tower .tw-die b.on { background: var(--ec); }
+.tw-die.e1 { --ec: #d33a3a; } .tw-die.e2 { --ec: #e98b00; } .tw-die.e3 { --ec: #8a3fc7; } .tw-die.e4 { --ec: #1f9fd1; } .tw-die.e5 { --ec: #2f9e44; } .tw-die.e6 { --ec: #1a1a1a; }
+.tw-tower em { position: absolute; right: 0; bottom: 0; min-width: 1.15em; padding: 0 .25em; border-radius: 99px; background: #111; color: #ffe07a; font: 700 clamp(.5rem, 1.5vw, .72rem)/1.25 var(--font-ui); text-align: center; font-style: normal; }
+.tw-tower.big .tw-die { box-shadow: 0 0 0 max(2px, .35vw) var(--own, #888), 0 0 10px 2px #ffe07a, 0 2px 0 3px #0008; }
+.tw-tower.mine:hover .tw-die { transform: translateY(-2px); }
+.tw-tower.sel .tw-die { transform: scale(1.12); outline: 3px solid #fff; }
+.tw-tower.can .tw-die { outline: 3px solid #4ee06a; animation: tw-can .7s ease-in-out infinite alternate; }
+.tw-tower.pop .tw-die { animation: tw-pop .28s ease-out; }
+@keyframes tw-pop { 0% { transform: scale(.4); } 70% { transform: scale(1.18); } 100% { transform: scale(1); } }
+@keyframes tw-can { to { transform: scale(1.1); } }
+.tw-range { position: absolute; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; border: 2px dashed #ffffffaa; background: #ffffff14; pointer-events: none; z-index: 1; }
+.tw-mon { position: absolute; width: 4.6%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle at 35% 30%, #c8f08a, #6ea63c); box-shadow: 0 0 0 2px #111; transition: left .14s linear, top .14s linear; z-index: 3; pointer-events: none; }
+.tw-mon.k1 { background: radial-gradient(circle at 35% 30%, #ffe88a, #e0a800); width: 4%; }
+.tw-mon.k2 { background: radial-gradient(circle at 35% 30%, #ff9a8a, #b32121); width: 8%; box-shadow: 0 0 0 3px #111, 0 0 12px #f55; }
+.tw-mon.slow { box-shadow: 0 0 0 2px #111, 0 0 0 4px #5cc8ff; }
+.tw-mon.pois { filter: hue-rotate(90deg) saturate(1.4); }
+.tw-mon i { position: absolute; left: -12%; right: -12%; top: -34%; height: 4px; background: #000a; border-radius: 2px; overflow: hidden; }
+.tw-mon i::after { content: ''; display: block; height: 100%; width: var(--hp, 100%); background: #6fe07a; }
+.tw-shot { stroke-width: .09; stroke-linecap: round; opacity: .9; animation: tw-fade .23s linear forwards; }
+@keyframes tw-fade { to { opacity: 0; } }
+.tw-panel { position: sticky; top: 10px; }
+.tw-meter { position: relative; height: 12px; border-radius: 6px; background: #00000030; overflow: hidden; }
+.tw-meter::after { content: ''; position: absolute; inset: 0 auto 0 0; width: var(--w, 0); background: #6fbf5a; transition: width .15s; }
+.tw-meter.hot::after { background: #e5483b; }
+#tw-alivetxt { font-size: .8rem; margin: 0; }
+.tw-players { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: .86rem; }
+.tw-players li { display: flex; align-items: center; gap: 8px; padding: 4px 6px; border-radius: 6px; }
+.tw-players li.me { background: #ffffff1c; }
+.tw-players b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tw-players .g { font-variant-numeric: tabular-nums; color: #ffe07a; font-weight: 700; }
+#tw-info { font-size: .84rem; min-height: 4.4em; }
+#tw-info small { opacity: .8; }
+.tw-panel .roll:disabled { background: #00000040; }
+.tw-grid:has(> #chat) { grid-template-rows: auto 1fr; }
+@media (min-width: 861px) {
+  .tw-grid > #chat { grid-column: 2; }
+  .tw-grid:has(> #chat) .tw-field { grid-row: 1 / span 2; }
+  .tw-grid:has(> #chat) .l-panel { position: static; }
+}
+@media (max-width: 860px) {
+  .tw-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .tw-panel { position: static; }
+  .tw-field { padding: 6px; margin: 8px; border-radius: 16px; box-shadow: 0 0 0 5px #3b3f45, 0 0 0 7px #1c1e22, 0 10px 18px #000b; }
+}
+@media (prefers-reduced-motion: reduce) { .tw-tower.can .tw-die, .tw-tower.pop .tw-die { animation: none; } }
 @media (min-width: 1100px) { .boxes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; } #view-home { max-width: 1240px; } .box h2 { font-size: 1.45rem; } .box p { font-size: .84rem; } }
 @media (min-width: 861px) and (max-width: 1099px) { .boxes { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 860px) {
@@ -1222,6 +1282,14 @@ body { background: var(--wood-grain), linear-gradient(180deg, #5a3820, #40280f);
         <span class="box-play" id="play-chamber">플레이</span>
       </div>
     </a>
+    <a class="box box-tower" href="#tower" data-view="tower" style="--tilt:.6deg">
+      <div class="box-art" aria-hidden="true"><div class="art-tw"><i></i><i></i><i></i></div></div>
+      <div class="box-body">
+        <h2>주사위 타워</h2>
+        <p>주사위를 뽑아 합치고, 길을 도는 적을 막으세요. 혼자서도, 친구와 함께도. 1~4명.</p>
+        <span class="box-play" id="play-tower">플레이</span>
+      </div>
+    </a>
     <a class="box box-online" href="#online" data-view="online" style="--tilt:.7deg">
       <div class="box-art" aria-hidden="true"><div class="art-vs"><span class="art-p">나</span><span>VS</span><span class="art-p">친구</span></div></div>
       <div class="box-body">
@@ -1271,6 +1339,7 @@ body { background: var(--wood-grain), linear-gradient(180deg, #5a3820, #40280f);
       <button type="button" data-game="marble">부루마불<small>2~4명</small></button>
       <button type="button" data-game="onecard">원카드<small>2~4명</small></button>
       <button type="button" data-game="chamber">탄창 승부<small>2~4명</small></button>
+      <button type="button" data-game="tower">주사위 타워<small>2~4명 협동</small></button>
     </div>
     <p class="n-gamenote" id="n-gamenote" hidden></p>
     <div class="n-codebox"><span>방 코드</span><strong id="n-code"></strong></div>
@@ -1468,6 +1537,52 @@ body { background: var(--wood-grain), linear-gradient(180deg, #5a3820, #40280f);
   </form>
 </dialog>
 
+<div class="wrap" id="view-tower" hidden>
+  <h1 class="sr">주사위 타워</h1>
+  <header class="view-head">
+    <div class="controls">
+      <button class="btn solo-only" id="tw-pause" type="button">일시정지</button>
+      <button class="btn solo-only" id="tw-speed" type="button">속도 ×1</button>
+      <button class="btn" id="tw-sound" type="button"></button>
+      <button class="btn solo-only" id="tw-new" type="button">새 게임</button>
+    </div>
+  </header>
+  <main class="tw-grid">
+    <section class="tw-field" aria-label="전장">
+      <div class="tw-board" id="tw-board">
+        <svg id="tw-bg" viewBox="0 0 10 6" aria-hidden="true"></svg>
+        <div class="tw-range" id="tw-range" hidden></div>
+        <svg id="tw-shots" viewBox="0 0 10 6" aria-hidden="true"></svg>
+      </div>
+    </section>
+    <section class="l-panel tw-panel" aria-label="게임 상황">
+      <div class="l-top"><span class="l-who" id="tw-wave"></span><span class="l-age" id="tw-age"></span></div>
+      <div class="tw-meter" id="tw-alive" aria-hidden="true"></div>
+      <p id="tw-alivetxt"></p>
+      <ul class="tw-players" id="tw-players"></ul>
+      <button class="roll" id="tw-draw" type="button">주사위 뽑기</button>
+      <div class="l-event" id="tw-info" style="display:block"></div>
+      <button class="btn" id="tw-sell" type="button" hidden>팔기</button>
+      <p class="l-msg" id="tw-msg" role="status" aria-live="polite"></p>
+      <div id="tw-result" hidden></div>
+      <button class="roll" id="tw-again" type="button" hidden>한 판 더</button>
+    </section>
+  </main>
+  <section class="rules" aria-label="주사위 타워 규칙">
+    <p><strong>진행.</strong> 적이 바깥 길을 빙빙 돕니다. 길 안쪽 칸에 주사위를 놓아 막으세요. 적이 35마리에 닿으면 지고, 30웨이브를 모두 막으면 이깁니다. 10, 20, 30웨이브는 보스이고 5웨이브마다 빠른 적이 나옵니다.</p>
+    <p><strong>뽑기와 합치기.</strong> 골드로 주사위를 뽑으면 눈이 무작위인 주사위가 빈 칸에 놓입니다. 뽑을수록 값이 오르고, 마음에 안 드는 주사위는 팔 수 있습니다. 눈과 레벨이 같은 내 주사위 두 개를 차례로 누르면 한 단계 위가 됩니다(최대 5레벨).</p>
+    <p><strong>눈의 능력.</strong> 1 점사, 2 연사, 3 폭발(주변 피해), 4 냉기(느려짐), 5 독(지속 피해), 6 저격(멀리서 체력이 가장 많은 적). 적을 잡으면 모두가 골드를 받습니다. 여럿이 하면 적도 더 단단해집니다.</p>
+  </section>
+</div>
+
+<dialog id="tw-newdlg">
+  <p>진행 중인 게임을 버리고 새로 시작할까요?</p>
+  <div class="dlg-row">
+    <button class="btn" id="tw-newno" type="button">계속 하기</button>
+    <button class="btn danger" id="tw-newyes" type="button">새로 시작</button>
+  </div>
+</dialog>
+
 <dialog id="change-dlg">
   <p>게임을 그만두고 방에서 다른 게임을 고를까요? 진행 중인 점수는 사라집니다.</p>
   <div class="dlg-row">
@@ -1628,10 +1743,10 @@ let view = 'yacht';
 const Net = { active:false, role:null, game:null, seat:0, code:null, peer:null, started:false, seats:[], conns:new Map(), hostConn:null, leaving:false, last:null, lastText:null, retries:0, name:'' };
 const ROOM_PREFIX = 'yacht-life-room-v1-';
 const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-const CAPACITY = { yacht:4, life:4, marble:4, onecard:4, chamber:4 };
+const CAPACITY = { yacht:4, life:4, marble:4, onecard:4, chamber:4, tower:4 };
 const ROOM_MAX = 4;
-const GAME_NAME = { yacht:'야추 다이스', life:'인생게임', marble:'부루마불', onecard:'원카드', chamber:'탄창 승부' };
-const roomGame = () => ({ life:Life, marble:Marble, onecard:OneCard, chamber:Chamber })[Net.game];
+const GAME_NAME = { yacht:'야추 다이스', life:'인생게임', marble:'부루마불', onecard:'원카드', chamber:'탄창 승부', tower:'주사위 타워' };
+const roomGame = () => ({ life:Life, marble:Marble, onecard:OneCard, chamber:Chamber, tower:Tower })[Net.game];
 function netToken() {
   try {
     let t = sessionStorage.getItem('net-token');
@@ -1648,7 +1763,7 @@ function newPeer(id) {
 function netEnter(role, game, code) {
   Net.active = true; Net.role = role; Net.game = game; Net.code = code;
   document.body.classList.add('in-room');
-  Life.enterRoom(); Marble.enterRoom(); OneCard.enterRoom(); Chamber.enterRoom(); yachtEnterRoom();
+  Life.enterRoom(); Marble.enterRoom(); OneCard.enterRoom(); Chamber.enterRoom(); Tower.enterRoom(); yachtEnterRoom();
   requestWake();
 }
 let wakeLock = null;
@@ -1679,7 +1794,7 @@ class RelayConn {
   fire(name, arg) { (this.handlers[name] || []).forEach(fn => fn(arg)); }
   publish(m, qos) { if (this.open) this.client.publish(this.topic, JSON.stringify(this.from ? { from:this.from, m } : { m }), { qos }); }
   send(m) {
-    if (m && (m.t === 'life' || m.t === 'yacht' || m.t === 'marble' || m.t === 'onecard' || m.t === 'chamber')) {
+    if (m && (m.t === 'life' || m.t === 'yacht' || m.t === 'marble' || m.t === 'onecard' || m.t === 'chamber' || m.t === 'tower')) {
       /* Game state is absolute, so only the newest copy in a burst needs to travel. */
       this.pendingState = m;
       if (!this.timer) this.timer = setTimeout(() => { this.timer = null; const st = this.pendingState; this.pendingState = null; if (st) this.publish(st, 0); }, 90);
@@ -1801,7 +1916,7 @@ function chatMount() {
   el.hidden = !show;
   $('chat-fab').hidden = !show || Chat.open;
   if (!show) return;
-  const host = view === 'yacht' ? document.querySelector('#view-yacht .board') : view === 'life' ? document.querySelector('#view-life .l-grid') : view === 'marble' ? document.querySelector('#view-marble .m-grid') : view === 'onecard' ? document.querySelector('#view-onecard .o-grid') : view === 'chamber' ? document.querySelector('#view-chamber .ch-grid') : $('view-online');
+  const host = view === 'yacht' ? document.querySelector('#view-yacht .board') : view === 'life' ? document.querySelector('#view-life .l-grid') : view === 'marble' ? document.querySelector('#view-marble .m-grid') : view === 'onecard' ? document.querySelector('#view-onecard .o-grid') : view === 'chamber' ? document.querySelector('#view-chamber .ch-grid') : view === 'tower' ? document.querySelector('#view-tower .tw-grid') : $('view-online');
   if (host && el.parentElement !== host) { host.appendChild(el); $('chat-list').scrollTop = $('chat-list').scrollHeight; }
 }
 function chatOpen(open) {
@@ -1891,6 +2006,7 @@ function hostHandle(conn, m) {
     conn.send({ t:'chathist', list:Chat.list.filter(x => !String(x.id).startsWith('n')).slice(-20) });
     if (Net.started && Net.game === 'onecard') OneCard.push(seatOf(conn), conn);
     else if (Net.started && Net.game === 'chamber') Chamber.push(seatOf(conn), conn);
+    else if (Net.started && Net.game === 'tower') Tower.push(seatOf(conn), conn);
     else if (Net.started && Net.last) conn.send(Net.last);
     return;
   }
@@ -1960,7 +2076,7 @@ function netPickGame(game) {
 }
 /* Everyone stays in the room; only the game on the table goes away. */
 function stopRoomGames() {
-  Life.enterRoom(); Marble.enterRoom(); OneCard.enterRoom(); Chamber.enterRoom(); yachtEnterRoom();
+  Life.enterRoom(); Marble.enterRoom(); OneCard.enterRoom(); Chamber.enterRoom(); Tower.enterRoom(); yachtEnterRoom();
   $('result').hidden = true;
   document.querySelector('.turn-banner')?.remove();
 }
@@ -2112,6 +2228,7 @@ function guestHandle(m) {
   if (m.t === 'marble') Marble.applyRemote(m.S, m.U);
   if (m.t === 'onecard') OneCard.applyRemote(m.V, m.U);
   if (m.t === 'chamber') Chamber.applyRemote(m.V, m.U);
+  if (m.t === 'tower') Tower.applyRemote(m.V, m.U);
 }
 function guestLost() {
   if (Net.leaving || !Net.active || Net.retries > 0) return;
@@ -5552,11 +5669,381 @@ const Chamber = (function () {
   };
 })();
 
+/* ---------- 주사위 타워: co-op, host runs the simulation ---------- */
+const Tower = (function () {
+  const q = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+
+const TW = { W:8, H:4, WAVES:30, LIMIT:35, GAP:20, FIRST:6, MAXLV:5 };
+TW.LAP = 2 * (TW.W + 1) + 2 * (TW.H + 1);
+const EYES = [null,
+  { n:'점사', d:12, cd:.6,  r:2.6, t:'가까운 적 하나를 쏩니다.' },
+  { n:'연사', d:5,  cd:.22, r:2.3, t:'아주 빠르게 쏩니다.' },
+  { n:'폭발', d:9,  cd:1.0, r:2.5, t:'맞은 자리 주변까지 피해를 줍니다.' },
+  { n:'냉기', d:4,  cd:.7,  r:2.5, t:'맞은 적을 느리게 만듭니다.' },
+  { n:'독',   d:2,  cd:.9,  r:2.5, t:'맞은 적이 계속 피해를 입습니다.' },
+  { n:'저격', d:48, cd:1.7, r:4.6, t:'멀리서 체력이 가장 많은 적을 쏩니다.' },
+];
+const LVMUL = 2.2;
+const mulOf = lv => Math.pow(LVMUL, lv - 1);
+const T_HP = 38, T_GROW = 1.17, T_GOLD0 = 2;
+function waveInfo(n, np) {
+  const boss = n % 10 === 0, fast = !boss && n % 5 === 0;
+  const hpm = 1 + .28 * (np - 1);
+  const base = T_HP * Math.pow(T_GROW, n - 1) * hpm;
+  if (boss) return { kind:'boss', count:1, hp:Math.round(base * 18), spd:.55, gold:20 + n, gap:0 };
+  if (fast) return { kind:'fast', count:14, hp:Math.round(base * .6), spd:1.45, gold:T_GOLD0 + Math.floor(n / 5), gap:.7 };
+  return { kind:'norm', count:12, hp:Math.round(base), spd:.9, gold:T_GOLD0 + Math.floor(n / 5), gap:.9 };
+}
+function posOf(s) {
+  const W = TW.W + 1, H = TW.H + 1;
+  if (s < W) return [.5 + s, .5];
+  s -= W; if (s < H) return [W + .5, .5 + s];
+  s -= H; if (s < W) return [W + .5 - s, H + .5];
+  s -= W; return [.5, H + .5 - s];
+}
+const cellXY = (c, r) => [c + 1.5, r + 1.5];
+const drawCost = p => 10 + p.draws;
+function newGame(seats) {
+  const cols = ['#e5383b', '#1f6fd1', '#159a6b', '#e0a800'];
+  const np = seats.length;
+  return { np, t:0, wave:0, next:TW.FIRST, spawnQ:0, spawnT:0, cur:null, nid:1, seq:0,
+    players:seats.map((s, i) => ({ name:s.name, cpu:!!s.cpu, color:cols[i], gold:40, draws:0, cpuT:1 + i * .3 })),
+    towers:[], mons:[], shots:[], over:false, result:null, kills:0, cap:Math.floor(TW.W * TW.H / np) + (np > 2 ? 3 : 0), feed:[] };
+}
+function freeCell(S) {
+  const used = new Set(S.towers.map(t => t.c + ',' + t.r)), free = [];
+  for (let r = 0; r < TW.H; r++) for (let c = 0; c < TW.W; c++) if (!used.has(c + ',' + r)) free.push([c, r]);
+  return free.length ? free[Math.floor(Math.random() * free.length)] : null;
+}
+function doDraw(S, seat) {
+  const p = S.players[seat]; if (!p || S.over) return 'none';
+  if (S.towers.filter(t => t.own === seat).length >= S.cap) return '더 놓을 수 없습니다. (한 사람 최대 ' + S.cap + '개)';
+  const cost = drawCost(p); if (p.gold < cost) return '골드가 모자랍니다.';
+  const cell = freeCell(S); if (!cell) return '빈 자리가 없습니다.';
+  p.gold -= cost; p.draws++;
+  const t = { id:S.nid++, own:seat, eye:1 + Math.floor(Math.random() * 6), lv:1, c:cell[0], r:cell[1], cd:.3 };
+  S.towers.push(t); S.seq++; return '';
+}
+function canMerge(a, b) { return a && b && a !== b && a.own === b.own && a.eye === b.eye && a.lv === b.lv && a.lv < TW.MAXLV; }
+function doMerge(S, seat, ia, ib) {
+  if (S.over) return false;
+  const a = S.towers.find(t => t.id === ia), b = S.towers.find(t => t.id === ib);
+  if (!canMerge(a, b) || a.own !== seat) return false;
+  S.towers.splice(S.towers.indexOf(b), 1); a.lv++; a.cd = .3; S.seq++; return true;
+}
+const sellValue = t => 4 * Math.pow(2, t.lv - 1);
+function doSell(S, seat, id) {
+  if (S.over) return false;
+  const t = S.towers.find(x => x.id === id);
+  if (!t || t.own !== seat) return false;
+  S.towers.splice(S.towers.indexOf(t), 1); S.players[seat].gold += sellValue(t); S.seq++; return true;
+}
+function mergePair(S, seat) {
+  const mine = S.towers.filter(t => t.own === seat && t.lv < TW.MAXLV);
+  let best = null;
+  for (const a of mine) for (const b of mine) if (canMerge(a, b) && (!best || a.lv > best[0].lv)) best = [a, b];
+  return best;
+}
+function cpuAct(S, seat) {
+  const p = S.players[seat], m = mergePair(S, seat);
+  if (m) { doMerge(S, seat, m[0].id, m[1].id); return; }
+  if (p.gold >= drawCost(p)) doDraw(S, seat);
+}
+function step(S, dt) {
+  if (S.over) return;
+  S.t += dt;
+  /* waves */
+  if (S.next !== null) {
+    S.next -= dt;
+    if (S.next <= 0) {
+      S.wave++; S.cur = waveInfo(S.wave, S.np); S.spawnQ = S.cur.count; S.spawnT = 0;
+      S.next = S.wave < TW.WAVES ? TW.GAP : null;
+      S.feed.push({ k:'wave', n:S.wave, kind:S.cur.kind });
+    }
+  }
+  if (S.spawnQ > 0) {
+    S.spawnT -= dt;
+    if (S.spawnT <= 0) {
+      const w = S.cur;
+      S.mons.push({ id:S.nid++, s:0, hp:w.hp, max:w.hp, spd:w.spd, kind:w.kind, gold:w.gold, slow:0, pd:0, pt:0 });
+      S.spawnQ--; S.spawnT = w.gap;
+    }
+  }
+  /* monsters */
+  for (const m of S.mons) {
+    m.s = (m.s + m.spd * (m.slow > 0 ? .55 : 1) * dt) % TW.LAP;
+    if (m.slow > 0) m.slow -= dt;
+    if (m.pt > 0) { m.hp -= m.pd * dt; m.pt -= dt; }
+  }
+  /* towers */
+  for (const t of S.towers) {
+    t.cd -= dt;
+    if (t.cd > 0 || !S.mons.length) continue;
+    const e = EYES[t.eye], [tx, ty] = cellXY(t.c, t.r);
+    let best = null, bv = -1;
+    for (const m of S.mons) {
+      if (m.hp <= 0) continue;
+      const [x, y] = posOf(m.s);
+      if (Math.hypot(x - tx, y - ty) > e.r) continue;
+      const v = t.eye === 6 ? m.hp : m.s;
+      if (v > bv) { bv = v; best = m; }
+    }
+    if (!best) continue;
+    const dmg = e.d * mulOf(t.lv);
+    best.hp -= dmg;
+    const [bx, by] = posOf(best.s);
+    if (t.eye === 3) for (const m of S.mons) if (m !== best) { const [x, y] = posOf(m.s); if (Math.hypot(x - bx, y - by) <= 1) m.hp -= dmg * .6; }
+    if (t.eye === 4) best.slow = 1.6;
+    if (t.eye === 5) { best.pd = Math.max(best.pd, 7 * mulOf(t.lv)); best.pt = 3; }
+    t.cd = e.cd;
+    S.shots.push({ f:t.id, x:+bx.toFixed(2), y:+by.toFixed(2), e:t.eye });
+  }
+  /* kills */
+  if (S.mons.some(m => m.hp <= 0)) {
+    for (const m of S.mons) if (m.hp <= 0) { S.players.forEach(p => { p.gold += m.gold; }); S.kills++; S.feed.push({ k:'kill', x:posOf(m.s), g:m.gold }); }
+    S.mons = S.mons.filter(m => m.hp > 0);
+  }
+  /* players that are computers */
+  S.players.forEach((p, i) => { if (!p.cpu) return; p.cpuT -= dt; if (p.cpuT <= 0) { p.cpuT = 1; cpuAct(S, i); } });
+  /* end */
+  if (S.mons.length >= TW.LIMIT) { S.over = true; S.result = 'lose'; }
+  else if (S.wave >= TW.WAVES && S.spawnQ === 0 && !S.mons.length) { S.over = true; S.result = 'win'; }
+}
+
+  /* ----- State: the game runs only on the host (or alone); everyone paints from the same public view ----- */
+  let S = null, V = null, U = { msg:'', shots:[] }, run = 0, timer = null, lastAt = 0, acc = 0;
+  let paused = false, speed = 1, sel = null, prevV = null, endShown = false, curText = '', flashT = null, flashing = false;
+  const mySeat = () => (Net.active ? Net.seat : 0);
+  const towEls = new Map(), monEls = new Map();
+  const cache = {};
+
+  function viewFor() {
+    return {
+      np:S.np, wave:S.wave, waves:TW.WAVES, next:S.next === null ? null : Math.max(0, Math.ceil(S.next)), spawn:S.spawnQ, kind:S.cur ? S.cur.kind : '',
+      players:S.players.map((p, i) => ({ name:p.name, color:p.color, gold:p.gold, cost:drawCost(p), n:S.towers.filter(t => t.own === i).length, cpu:p.cpu })),
+      cap:S.cap, towers:S.towers.map(t => [t.id, t.own, t.eye, t.lv, t.c, t.r]),
+      mons:S.mons.map(m => [m.id, +m.s.toFixed(2), +(m.hp / m.max).toFixed(2), m.kind === 'boss' ? 2 : m.kind === 'fast' ? 1 : 0, (m.slow > 0 ? 1 : 0) | (m.pt > 0 ? 2 : 0)]),
+      over:S.over, result:S.result, kills:S.kills, solo:S.np === 1 && !Net.active, seq:S.seq,
+    };
+  }
+  function publish() {
+    if (!S) return;
+    V = viewFor();
+    U = { msg:'', shots:S.shots };
+    S.shots = []; S.feed = [];
+    curText = JSON.stringify({ t:'tower', V, U });
+    if (view === 'tower' || Net.active) paint();
+    if (Net.role === 'host') Net.seats.forEach((s, i) => { if (s.conn && s.conn.open) s.conn.send(JSON.parse(curText)); });
+  }
+  function tick() {
+    if (!S) return;
+    const now = performance.now(), el = Math.min((now - lastAt) / 1000, .6);
+    lastAt = now;
+    if (!S.over && !paused && (Net.active || view === 'tower')) {
+      acc += el * (Net.active ? 1 : speed);
+      let n = 0;
+      while (acc >= .1 && n < 12) { step(S, .1); acc -= .1; n++; }
+      if (acc > .3) acc = 0;
+    }
+    publish();
+    if (S.over) { clearInterval(timer); timer = null; }
+  }
+  function begin(seats) {
+    run++; clearInterval(timer);
+    S = newGame(seats); paused = false; sel = null; prevV = null; endShown = false; acc = 0; lastAt = performance.now();
+    clearBoard(); publish();
+    timer = setInterval(tick, 100);
+  }
+  const startOnline = seats => begin(seats);
+  const beginSolo = () => begin([{ name:'나', cpu:false }]);
+
+  /* ----- Input ----- */
+  function send(m) { if (Net.role === 'guest') netSendAct(m); else act(Net.active ? Net.seat : 0, m); }
+  function act(seat, m) {
+    if (!S || S.over || !m || !Number.isInteger(seat) || !S.players[seat]) return;
+    if (m.a === 'draw') doDraw(S, seat);
+    else if (m.a === 'merge' && Number.isInteger(m.x) && Number.isInteger(m.y)) doMerge(S, seat, m.x, m.y);
+    else if (m.a === 'sell' && Number.isInteger(m.x)) doSell(S, seat, m.x);
+    else return;
+    publish();
+  }
+  function seatChange(seat, cpu) { if (S && S.players[seat]) S.players[seat].cpu = cpu; }
+
+  /* ----- Drawing ----- */
+  const DOTS = [null, [4], [0, 8], [0, 4, 8], [0, 2, 6, 8], [0, 2, 4, 6, 8], [0, 2, 3, 5, 6, 8]];
+  const dieHTML = (eye, lv) => `<span class="tw-die e${eye}">${Array.from({ length:9 }, (_, i) => `<b${DOTS[eye].includes(i) ? ' class="on"' : ''}></b>`).join('')}</span>${lv > 1 ? `<em>${lv}</em>` : ''}`;
+  const towerOf = id => V.towers.find(t => t[0] === id);
+  const canMergeV = (a, b) => { const x = towerOf(a), y = towerOf(b); return !!(x && y && x[0] !== y[0] && x[1] === y[1] && x[2] === y[2] && x[3] === y[3] && x[3] < TW.MAXLV); };
+  function flash(text) {
+    q('tw-msg').textContent = text; flashing = true; clearTimeout(flashT);
+    flashT = setTimeout(() => { flashing = false; if (V) q('tw-msg').textContent = baseMsg(); }, 2600);
+  }
+  function baseMsg() {
+    if (!V) return '';
+    if (V.over) return V.result === 'win' ? '모든 웨이브를 막아냈습니다!' : `적이 ${TW.LIMIT}마리에 닿았습니다. 웨이브 ${V.wave}에서 무너졌습니다.`;
+    if (sel !== null) { const t = towerOf(sel); return t && t[1] === mySeat() ? '같은 눈, 같은 레벨의 내 주사위(초록 테두리)를 눌러 합치세요.' : ''; }
+    return '주사위를 뽑아 빈 칸에 놓고, 같은 것끼리 합쳐 강하게 만드세요.';
+  }
+  function clearBoard() {
+    towEls.forEach(e => e.remove()); towEls.clear(); monEls.forEach(e => e.remove()); monEls.clear();
+    q('tw-range').hidden = true; Object.keys(cache).forEach(k => delete cache[k]);
+  }
+  function drawBoard() {
+    const board = q('tw-board'), seat = mySeat();
+    const seen = new Set();
+    V.towers.forEach(([id, own, eye, lv, c, r]) => {
+      seen.add(id);
+      let el = towEls.get(id);
+      if (!el) { el = document.createElement('button'); el.type = 'button'; el.className = 'tw-tower'; el.dataset.id = id; board.insertBefore(el, q('tw-shots')); towEls.set(id, el); el._k = ''; el.classList.add('pop'); }
+      const key = `${own}|${eye}|${lv}|${c}|${r}`;
+      if (el._k !== key) {
+        if (el._k && el._lv !== lv) { el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
+        el._k = key; el._lv = lv;
+        el.style.left = (c + 1) * 10 + '%'; el.style.top = (r + 1) * 100 / 6 + '%';
+        el.style.setProperty('--own', V.players[own] ? V.players[own].color : '#888');
+        el.innerHTML = dieHTML(eye, lv);
+        el.classList.toggle('big', lv >= 3);
+        el.setAttribute('aria-label', `${EYES[eye].n} ${lv}레벨, ${V.players[own] ? V.players[own].name : ''}`);
+      }
+      el.classList.toggle('sel', sel === id);
+      el.classList.toggle('mine', own === seat);
+      el.classList.toggle('can', sel !== null && sel !== id && canMergeV(sel, id));
+    });
+    towEls.forEach((el, id) => { if (!seen.has(id)) { el.remove(); towEls.delete(id); if (sel === id) sel = null; } });
+    const seenM = new Set();
+    V.mons.forEach(([id, s, hp, kind, fl]) => {
+      seenM.add(id);
+      let el = monEls.get(id);
+      if (!el) { el = document.createElement('div'); el.className = 'tw-mon k' + kind; el.innerHTML = '<i></i>'; board.insertBefore(el, q('tw-shots')); monEls.set(id, el); el._s = -1; el.style.transition = 'none'; }
+      const [x, y] = posOf(s);
+      if (el._s >= 0 && s < el._s - 1.5) el.style.transition = 'none';
+      el.style.left = x * 10 + '%'; el.style.top = y * 100 / 6 + '%';
+      if (el.style.transition === 'none') { void el.offsetWidth; el.style.transition = ''; }
+      el._s = s;
+      el.firstChild.style.setProperty('--hp', Math.max(0, hp * 100).toFixed(0) + '%');
+      el.classList.toggle('slow', !!(fl & 1)); el.classList.toggle('pois', !!(fl & 2));
+    });
+    monEls.forEach((el, id) => { if (!seenM.has(id)) { el.remove(); monEls.delete(id); } });
+    const rg = q('tw-range'), st = sel !== null ? towerOf(sel) : null;
+    rg.hidden = !st;
+    if (st) {
+      const r = EYES[st[2]].r;
+      rg.style.width = r * 2 * 10 + '%'; rg.style.left = (st[4] + 1.5) * 10 + '%'; rg.style.top = (st[5] + 1.5) * 100 / 6 + '%';
+    }
+  }
+  function drawShots(list) {
+    const svg = q('tw-shots'), cols = ['', '#ff5a5a', '#ffb23d', '#c58cff', '#6fd6ff', '#7ee08a', '#ffffff'];
+    list.slice(0, 30).forEach(s => {
+      const t = towerOf(s.f); if (!t) return;
+      const ln = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      ln.setAttribute('x1', t[4] + 1.5); ln.setAttribute('y1', t[5] + 1.5); ln.setAttribute('x2', s.x); ln.setAttribute('y2', s.y);
+      ln.setAttribute('stroke', cols[s.e] || '#fff'); ln.setAttribute('class', 'tw-shot');
+      svg.appendChild(ln); setTimeout(() => ln.remove(), 230);
+    });
+  }
+  const setHTML = (key, el, html) => { if (cache[key] !== html) { cache[key] = html; el.innerHTML = html; } };
+  function drawPanel() {
+    const seat = mySeat(), me = V.players[seat] || V.players[0];
+    const alive = V.mons.length;
+    q('tw-wave').textContent = V.over ? (V.result === 'win' ? '클리어!' : '게임 종료') : (V.wave ? `웨이브 ${V.wave} / ${V.waves}` : '준비');
+    const tag = V.kind === 'boss' ? ' · 보스' : V.kind === 'fast' ? ' · 빠른 적' : '';
+    q('tw-age').textContent = V.over ? '' : (V.next !== null ? `다음 웨이브 ${V.next}초${tag}` : `마지막 웨이브${tag}`);
+    const bar = q('tw-alive');
+    bar.style.setProperty('--w', Math.min(100, alive / TW.LIMIT * 100).toFixed(0) + '%');
+    bar.classList.toggle('hot', alive >= TW.LIMIT * .7);
+    q('tw-alivetxt').textContent = `적 ${alive} / ${TW.LIMIT}`;
+    setHTML('players', q('tw-players'), V.players.map((p, i) => `<li${i === seat ? ' class="me"' : ''}><span class="l-chip" style="background:${p.color}"></span><b>${esc(p.name)}${i === seat && Net.active ? ' (나)' : ''}${p.cpu && Net.active ? ' · 컴퓨터' : ''}</b><span>${p.n}/${V.cap}개</span><span class="g">${p.gold}골드</span></li>`).join(''));
+    const draw = q('tw-draw');
+    draw.textContent = V.over ? '게임 종료' : `주사위 뽑기 · ${me.cost}골드`;
+    draw.disabled = V.over || me.gold < me.cost || me.n >= V.cap || V.towers.length >= TW.W * TW.H;
+    const st = sel !== null ? towerOf(sel) : null;
+    if (st) {
+      const e = EYES[st[2]], own = V.players[st[1]];
+      setHTML('info', q('tw-info'), `<b>${e.n} · ${st[3]}레벨</b> <span>${esc(own ? own.name : '')}</span><br>공격력 ${Math.round(e.d * mulOf(st[3]))} · 사거리 ${e.r}칸<br><small>${e.t}</small>`);
+    } else setHTML('info', q('tw-info'), '<small>주사위를 누르면 능력과 사거리를 볼 수 있어요.</small>');
+    const sb = q('tw-sell');
+    sb.hidden = !(st && st[1] === seat && !V.over);
+    if (!sb.hidden) sb.textContent = `팔기 · +${4 * Math.pow(2, st[3] - 1)}골드`;
+    if (!flashing) q('tw-msg').textContent = baseMsg();
+    const ev = q('tw-result');
+    ev.hidden = !V.over;
+    if (V.over) ev.innerHTML = `<div class="ch-final ${V.result}"><b>${V.result === 'win' ? '승리!' : '쓰러졌습니다'}</b><span>웨이브 ${V.wave} · 처치 ${V.kills}${Math.max(best(), V.wave) ? ` · 최고 웨이브 ${Math.max(best(), V.wave)}` : ''}</span></div>`;
+    const again = q('tw-again');
+    again.hidden = !V.over; again.textContent = Net.role === 'guest' ? '방장을 기다리는 중' : '한 판 더'; again.disabled = Net.role === 'guest';
+    q('tw-pause').textContent = paused ? '계속하기' : '일시정지';
+    q('tw-speed').textContent = `속도 ×${speed}`;
+  }
+  function best() { try { return +localStorage.getItem('tower-best') || 0; } catch { return 0; } }
+  function paint() {
+    if (!V) return;
+    drawBoard(); drawPanel(); fx();
+  }
+  function fx() {
+    const p = prevV;
+    prevV = V;
+    if (view !== 'tower') return;
+    if (U.shots && U.shots.length) drawShots(U.shots);
+    if (p && V.wave !== p.wave && V.wave > 0) { FX.banner(V.kind === 'boss' ? `보스 웨이브 ${V.wave}!` : `웨이브 ${V.wave}`, V.kind === 'boss'); FX.tone(330, .12, 'triangle', .05); }
+    if (p && V.kills > p.kills) FX.tone(900 + Math.min(V.kills - p.kills, 4) * 80, .035, 'square', .018);
+    if (V.over && !endShown) {
+      endShown = true;
+      try { if (V.wave > best()) localStorage.setItem('tower-best', String(V.wave)); } catch {}
+      if (V.result === 'win') { FX.confetti(); FX.win(); } else FX.lose();
+    } else if (!V.over) endShown = false;
+  }
+  function applyRemote(v, u) { V = v; U = u || { shots:[] }; paint(); }
+  function enterRoom() { run++; clearInterval(timer); timer = null; S = null; V = null; prevV = null; sel = null; endShown = false; clearBoard(); }
+
+  /* ----- Controls ----- */
+  function syncSound() { q('tw-sound').textContent = soundOn ? '소리 켜짐' : '소리 꺼짐'; q('tw-sound').setAttribute('aria-pressed', soundOn); }
+  function bindEvents() {
+    /* Static background: the ring track and the tower cells */
+    const bg = q('tw-bg');
+    let h = `<rect x=".5" y=".5" width="9" height="5" rx=".12" fill="none" stroke="#5b4a2e" stroke-width=".78" stroke-linejoin="round"/><rect x=".5" y=".5" width="9" height="5" rx=".12" fill="none" stroke="#7d6841" stroke-width=".1" stroke-dasharray=".25 .25"/>`;
+    for (let r = 0; r < TW.H; r++) for (let c = 0; c < TW.W; c++) h += `<rect x="${c + 1.06}" y="${r + 1.06}" width=".88" height=".88" rx=".12" fill="#ffffff0d"/>`;
+    bg.innerHTML = h + '<text x="5" y="3" text-anchor="middle" font-size=".5" fill="#ffffff10" dominant-baseline="middle">DICE TOWER</text>';
+    q('tw-board').addEventListener('click', e => {
+      const el = e.target.closest('.tw-tower'); if (!el || !V) return;
+      const id = +el.dataset.id, t = towerOf(id); if (!t) return;
+      if (sel === id) { sel = null; paint(); return; }
+      if (sel !== null && canMergeV(sel, id)) { FX.tone(520, .07, 'triangle', .05); FX.tone(780, .09, 'triangle', .05, .07); FX.tone(1040, .12, 'triangle', .05, .15); send({ a:'merge', x:sel, y:id }); sel = null; return; }
+      if (sel !== null && towerOf(sel) && towerOf(sel)[1] === mySeat() && t[1] === mySeat()) flash('눈과 레벨이 같아야 합칠 수 있습니다.');
+      sel = id; paint();
+    });
+    q('tw-draw').addEventListener('click', () => {
+      if (!V || V.over) return;
+      const me = V.players[mySeat()]; if (!me) return;
+      if (me.gold < me.cost) { flash('골드가 모자랍니다.'); return; }
+      if (me.n >= V.cap) { flash(`한 사람이 놓을 수 있는 건 ${V.cap}개까지입니다. 합쳐서 자리를 비우세요.`); return; }
+      if (V.towers.length >= TW.W * TW.H) { flash('빈 자리가 없습니다.'); return; }
+      clack(0, .25); FX.tone(660, .06, 'triangle', .05, .04);
+      send({ a:'draw' });
+    });
+    q('tw-sell').addEventListener('click', () => { if (sel === null) return; clack(0, .2); send({ a:'sell', x:sel }); sel = null; if (V) paint(); });
+    q('tw-pause').addEventListener('click', () => { paused = !paused; lastAt = performance.now(); if (V) drawPanel(); });
+    q('tw-speed').addEventListener('click', () => { speed = speed === 1 ? 2 : 1; if (V) drawPanel(); });
+    q('tw-sound').addEventListener('click', () => { soundOn = !soundOn; try { localStorage.setItem('yacht-sound', JSON.stringify(soundOn)); } catch {} syncSound(); });
+    q('tw-again').addEventListener('click', () => { if (Net.active) netRestart(); else beginSolo(); });
+    q('tw-new').addEventListener('click', () => { if (!S || S.over) beginSolo(); else q('tw-newdlg').showModal(); });
+    q('tw-newno').addEventListener('click', () => q('tw-newdlg').close());
+    q('tw-newyes').addEventListener('click', () => { q('tw-newdlg').close(); beginSolo(); });
+  }
+  function boot() { bindEvents(); syncSound(); }
+  return {
+    boot, act, seatChange, applyRemote, enterRoom, startOnline,
+    push(i, conn) { if (S) conn.send(JSON.parse(curText || JSON.stringify({ t:'tower', V:viewFor(), U:{ shots:[] } }))); },
+    onShow() { syncSound(); if (!S && !Net.active) beginSolo(); else paint(); },
+    get state() { return S; },
+    snapshotLive: () => S,
+  };
+})();
+
 /* ---------- Game index ---------- */
 function route(forced) {
   const hash = location.hash.replace('#', '');
   const roomHash = hash.startsWith('room=') ? hash.slice(5).toUpperCase().replace(/[^A-Z0-9]/g, '') : '';
-  let next = forced || (['home', 'life', 'yacht', 'marble', 'onecard', 'chamber', 'online'].includes(hash) ? hash : roomHash ? 'online' : 'home');
+  let next = forced || (['home', 'life', 'yacht', 'marble', 'onecard', 'chamber', 'tower', 'online'].includes(hash) ? hash : roomHash ? 'online' : 'home');
   if (Net.active) next = Net.started ? Net.game : 'online';
   else if (roomHash) $('n-join-code').value = roomHash;
   view = next;
@@ -5566,9 +6053,10 @@ function route(forced) {
   $('view-marble').hidden = next !== 'marble';
   $('view-onecard').hidden = next !== 'onecard';
   $('view-chamber').hidden = next !== 'chamber';
+  $('view-tower').hidden = next !== 'tower';
   $('view-home').hidden = next !== 'home';
   document.body.classList.toggle('home-mode', next === 'home');
-  $('now-title').textContent = { yacht:'야추 다이스', life:'인생게임', marble:'부루마불', onecard:'원카드', chamber:'탄창 승부', online:'온라인 대전' }[next] || '';
+  $('now-title').textContent = { yacht:'야추 다이스', life:'인생게임', marble:'부루마불', onecard:'원카드', chamber:'탄창 승부', tower:'주사위 타워', online:'온라인 대전' }[next] || '';
   if (next === 'home') {
     try {
       const y = JSON.parse(localStorage.getItem('yacht-game'));
@@ -5584,7 +6072,7 @@ function route(forced) {
     } catch {}
   }
   chatMount();
-  if (next === 'life') Life.onShow(); else if (next === 'marble') Marble.onShow(); else if (next === 'onecard') OneCard.onShow(); else if (next === 'chamber') Chamber.onShow(); else if (next === 'yacht' && state) render();
+  if (next === 'life') Life.onShow(); else if (next === 'marble') Marble.onShow(); else if (next === 'onecard') OneCard.onShow(); else if (next === 'chamber') Chamber.onShow(); else if (next === 'tower') Tower.onShow(); else if (next === 'yacht' && state) render();
 }
 window.addEventListener('hashchange', () => route());
 document.querySelectorAll('.index a, .box').forEach(a => a.addEventListener('click', e => {
@@ -5611,6 +6099,7 @@ function start(data) {
   Marble.boot();
   OneCard.boot();
   Chamber.boot();
+  Tower.boot();
   bindOnline();
   bindChat();
   route(); renderRoom();
